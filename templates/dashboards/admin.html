@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin — PFE Analyser</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8fafc; font-family: 'Segoe UI', system-ui, sans-serif; }
+        
+        /* Sidebar */
+        .sidebar { 
+            min-height: 100vh; 
+            background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%); 
+            color: white;
+            position: fixed;
+            width: 260px;
+        }
+        .sidebar a { 
+            color: rgba(255,255,255,0.85); 
+            text-decoration: none; 
+            padding: 14px 24px; 
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+        .sidebar a:hover { 
+            background: rgba(255,255,255,0.1); 
+            color: white;
+            border-left-color: #60a5fa;
+            padding-left: 28px;
+        }
+        .sidebar a i { width: 24px; margin-right: 12px; }
+        
+        /* Main Content */
+        .main-content { margin-left: 260px; padding: 32px; }
+        
+        /* Stats Cards */
+        .stat-card { 
+            border-radius: 16px; 
+            padding: 24px; 
+            color: white;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-4px); }
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        .bg-purple { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .bg-teal { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .bg-orange { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .stat-card h3 { font-size: 2.2rem; font-weight: 700; margin-bottom: 4px; }
+        .stat-card p { opacity: 0.9; margin: 0; font-size: 0.95rem; }
+        
+        /* User Cards (Tables) */
+        .user-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            border: none;
+        }
+        .user-card .card-header {
+            background: white;
+            border-bottom: 1px solid #f1f5f9;
+            padding: 20px 24px;
+        }
+        
+        /* Search */
+        .search-box {
+            position: relative;
+        }
+        .search-box input {
+            padding-left: 40px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            padding: 10px 16px 10px 40px;
+        }
+        .search-box input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+        .search-box i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+        
+        /* Table */
+        .user-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        .user-table th {
+            padding: 14px 20px;
+            font-weight: 600;
+            color: #64748b;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+        .user-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #f8fafc;
+            vertical-align: middle;
+        }
+        .user-table tr:hover td {
+            background: #f8fafc;
+        }
+        
+        /* Avatar */
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: white;
+        }
+        
+        /* Pagination */
+        .pagination {
+            gap: 6px;
+        }
+        .pagination .page-link {
+            border-radius: 10px;
+            border: none;
+            padding: 8px 16px;
+            color: #64748b;
+            font-weight: 500;
+        }
+        .pagination .page-item.active .page-link {
+            background: #1e3c72;
+            color: white;
+        }
+        .pagination .page-link:hover {
+            background: #f1f5f9;
+            color: #1e3c72;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #94a3b8;
+        }
+        
+        /* Modal */
+        .modal-content { border-radius: 20px; border: none; }
+        .modal-header { 
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); 
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+        .form-control {
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            padding: 12px 16px;
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="p-4 text-center">
+        <div class="bg-white bg-opacity-20 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:60px;height:60px;">
+            <i class="fas fa-shield-alt fa-2x"></i>
+        </div>
+        <h5 class="mb-1">{{ user.full_name }}</h5>
+        <small class="opacity-75">Administrateur</small>
+    </div>
+    <a href="{{ url('dashboard_admin') }}"><i class="fas fa-chart-pie"></i> Dashboard</a>
+    <a href="#" data-bs-toggle="modal" data-bs-target="#profModal"><i class="fas fa-user-plus"></i> Nouveau Professeur</a>
+    <a href="#"><i class="fas fa-file-alt"></i> Rapports</a>
+    <a href="#"><i class="fas fa-cog"></i> Paramètres</a>
+    <a href="{{ url('logout') }}"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+
+    <!-- Alerts -->
+    {% if error %}
+    <div class="alert alert-danger alert-dismissible fade show rounded-3" style="border:none;">
+        <i class="fas fa-exclamation-circle me-2"></i>{{ error }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success alert-dismissible fade show rounded-3" style="border:none;">
+        <i class="fas fa-check-circle me-2"></i>{{ success }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endif %}
+
+    <h2 class="mb-4 fw-bold" style="color:#1e293b;">Tableau de bord</h2>
+
+    <!-- Stats -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="stat-card bg-purple">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h3>{{ professor_count }}</h3>
+                        <p><i class="fas fa-chalkboard-teacher me-2"></i>Professeurs</p>
+                    </div>
+                    <i class="fas fa-users fa-2x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card bg-teal">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h3>{{ student_count }}</h3>
+                        <p><i class="fas fa-user-graduate me-2"></i>Étudiants</p>
+                    </div>
+                    <i class="fas fa-user-graduate fa-2x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card bg-orange">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h3>0</h3>
+                        <p><i class="fas fa-file-pdf me-2"></i>Rapports</p>
+                    </div>
+                    <i class="fas fa-file-alt fa-2x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <form method="GET" class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" name="search" class="form-control" placeholder="Rechercher un utilisateur..." value="{{ search_query }}">
+            </form>
+        </div>
+    </div>
+
+    <!-- Users Grid -->
+    <div class="row">
+        <!-- Professors -->
+        <div class="col-xl-6 mb-4">
+            <div class="card user-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold"><i class="fas fa-chalkboard-teacher me-2 text-primary"></i>Professeurs</h5>
+                    <span class="badge bg-primary rounded-pill">{{ professor_count }}</span>
+                </div>
+                <div class="card-body p-0">
+                    {% if professors %}
+                    <table class="user-table">
+                        <thead>
+                            <tr>
+                                <th>Utilisateur</th>
+                                <th>Email</th>
+                                <th>Inscrit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for p in professors %}
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar bg-primary me-3">
+                                            {{ p.full_name[0] }}{{ p.full_name.split(' ')[-1][0] if ' ' in p.full_name else '' }}
+                                        </div>
+                                        <div>
+                                            <div class="fw-semibold">{{ p.full_name }}</div>
+                                            <small class="text-muted">Professeur</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><small class="text-muted">{{ p.email }}</small></td>
+                                <td><small class="text-muted">{{ p.created_at.strftime('%d/%m/%Y') }}</small></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    
+                    <!-- Pagination -->
+                    {% if professors.has_other_pages %}
+                    <div class="p-3 border-top">
+                        <nav>
+                            <ul class="pagination justify-content-center mb-0">
+                                {% if professors.has_previous %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?prof_page={{ professors.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </a>
+                                </li>
+                                {% endif %}
+                                {% for num in professors.paginator.page_range %}
+                                <li class="page-item {% if professors.number == num %}active{% endif %}">
+                                    <a class="page-link" href="?prof_page={{ num }}{% if search_query %}&search={{ search_query }}{% endif %}">{{ num }}</a>
+                                </li>
+                                {% endfor %}
+                                {% if professors.has_next %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?prof_page={{ professors.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </a>
+                                </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                    </div>
+                    {% endif %}
+                    
+                    {% else %}
+                    <div class="empty-state">
+                        <i class="fas fa-inbox fa-3x mb-3"></i>
+                        <p>Aucun professeur</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Students -->
+        <div class="col-xl-6 mb-4">
+            <div class="card user-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold"><i class="fas fa-user-graduate me-2 text-success"></i>Étudiants</h5>
+                    <span class="badge bg-success rounded-pill">{{ student_count }}</span>
+                </div>
+                <div class="card-body p-0">
+                    {% if students %}
+                    <table class="user-table">
+                        <thead>
+                            <tr>
+                                <th>Utilisateur</th>
+                                <th>Email</th>
+                                <th>Inscrit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for s in students %}
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar bg-success me-3">
+                                            {{ s.full_name[0] }}{{ s.full_name.split(' ')[-1][0] if ' ' in s.full_name else '' }}
+                                        </div>
+                                        <div>
+                                            <div class="fw-semibold">{{ s.full_name }}</div>
+                                            <small class="text-muted">Étudiant</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><small class="text-muted">{{ s.email }}</small></td>
+                                <td><small class="text-muted">{{ s.created_at.strftime('%d/%m/%Y') }}</small></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    
+                    <!-- Pagination -->
+                    {% if students.has_other_pages %}
+                    <div class="p-3 border-top">
+                        <nav>
+                            <ul class="pagination justify-content-center mb-0">
+                                {% if students.has_previous %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?stud_page={{ students.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </a>
+                                </li>
+                                {% endif %}
+                                {% for num in students.paginator.page_range %}
+                                <li class="page-item {% if students.number == num %}active{% endif %}">
+                                    <a class="page-link" href="?stud_page={{ num }}{% if search_query %}&search={{ search_query }}{% endif %}">{{ num }}</a>
+                                </li>
+                                {% endfor %}
+                                {% if students.has_next %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?stud_page={{ students.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </a>
+                                </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                    </div>
+                    {% endif %}
+                    
+                    {% else %}
+                    <div class="empty-state">
+                        <i class="fas fa-inbox fa-3x mb-3"></i>
+                        <p>Aucun étudiant</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="profModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-user-plus me-2"></i>Nouveau Professeur</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form method="POST" action="{{ url('create_professor') }}">
+                    {{ csrf_input }}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nom complet</label>
+                        <input type="text" name="full_name" class="form-control" placeholder="Dr. Mohamed Ali" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Email</label>
+                        <input type="email" name="email" class="form-control" placeholder="prof@universite.tn" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">
+                        <i class="fas fa-plus me-2"></i>Créer le compte
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

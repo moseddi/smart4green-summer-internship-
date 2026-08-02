@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Administration RAG - PFE Analyser</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #111827;
+            --bg-card: #1f2937;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --border: #374151;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+
+        .panel {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .panel-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 0.5rem;
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .btn-secondary:hover {
+            color: var(--text-primary);
+            border-color: var(--text-secondary);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.6rem 0.8rem;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* Document cards */
+        .doc-card {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .doc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .doc-title {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .badge-type {
+            background-color: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+        }
+
+        .badge-indexed {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
+        .badge-pending {
+            background-color: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+
+        .doc-content {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            white-space: pre-wrap;
+            max-height: 120px;
+            overflow-y: auto;
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div>
+            <h1>Base de Connaissances RAG</h1>
+            <p style="color: var(--text-secondary); margin-top: 0.25rem;">Gérez les documents de référence pour l'IA (grilles de correction, critères...)</p>
+        </div>
+        <div>
+            <button onclick="triggerIndexing()" class="btn" style="margin-right: 0.5rem;">📥 Synchroniser ChromaDB</button>
+            <a href="/users/dashboard/admin/" class="btn btn-secondary">Retour Admin</a>
+        </div>
+    </div>
+
+    <div class="layout">
+        <!-- Add Document Panel -->
+        <div>
+            <div class="panel">
+                <h3 class="panel-title">Ajouter un document RAG</h3>
+                <form id="addDocForm">
+                    <div class="form-group">
+                        <label for="title">Titre du document</label>
+                        <input type="text" id="title" class="form-control" placeholder="ex: Grille d'évaluation PFE v1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="doc_type">Type de document</label>
+                        <select id="doc_type" class="form-control" required>
+                            <option value="structure">Structure exigée</option>
+                            <option value="grading">Grille d'évaluation (Barème)</option>
+                            <option value="conception">Exigences de conception (UML...)</option>
+                            <option value="mistakes">Erreurs communes & Directives</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="content">Contenu textuel du document</label>
+                        <textarea id="content" class="form-control" placeholder="Collez le texte ou la grille ici..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Ajouter et Indexer</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Documents list -->
+        <div>
+            <div class="panel">
+                <h3 class="panel-title">Documents de référence actuels ({{ documents|length }})</h3>
+                <div id="docList">
+                    {% for doc in documents %}
+                    <div class="doc-card">
+                        <div class="doc-header">
+                            <div>
+                                <span class="doc-title">{{ doc.title }}</span>
+                                <span class="badge badge-type">{{ doc.get_doc_type_display() }}</span>
+                            </div>
+                            <div>
+                                {% if doc.chroma_indexed %}
+                                <span class="badge badge-indexed">Indexé dans ChromaDB</span>
+                                {% else %}
+                                <span class="badge badge-pending">En attente d'indexation</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="doc-content">{{ doc.content }}</div>
+                    </div>
+                    {% else %}
+                    <p style="color: var(--text-secondary); text-align: center; padding: 2rem;">Aucun document de référence enregistré. Utilisez le formulaire à gauche pour en ajouter un.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Submit new RAG document
+    document.getElementById('addDocForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const title = document.getElementById('title').value;
+        const doc_type = document.getElementById('doc_type').value;
+        const content = document.getElementById('content').value;
+        
+        const formData = new FormData();
+        formData.append('title', title);
+        formData.append('doc_type', doc_type);
+        formData.append('content', content);
+        
+        fetch('{{ url("rag_add_document") }}', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'ok') {
+                alert('Document ajouté et indexé avec succès !');
+                window.location.reload();
+            } else {
+                alert('Erreur: ' + (data.error || 'Inconnue'));
+            }
+        })
+        .catch(err => alert('Erreur réseau : ' + err));
+    });
+
+    // Trigger full indexing of unindexed documents
+    function triggerIndexing() {
+        fetch('{{ url("rag_index_documents") }}', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'ok') {
+                alert(data.indexed + ' document(s) ont été synchronisé(s) avec ChromaDB !');
+                window.location.reload();
+            } else {
+                alert('Erreur: ' + (data.error || 'Inconnue'));
+            }
+        })
+        .catch(err => alert('Erreur réseau : ' + err));
+    }
+</script>
+</body>
+</html>

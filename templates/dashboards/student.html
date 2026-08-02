@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Étudiant — PFE Analyser</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8fafc; font-family: 'Segoe UI', system-ui, sans-serif; }
+        
+        .sidebar { 
+            min-height: 100vh; 
+            background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%); 
+            color: white;
+            position: fixed;
+            width: 260px;
+        }
+        .sidebar a { 
+            color: rgba(255,255,255,0.85); 
+            text-decoration: none; 
+            padding: 14px 24px; 
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+        .sidebar a:hover { 
+            background: rgba(255,255,255,0.1); 
+            color: white;
+            border-left-color: #60a5fa;
+            padding-left: 28px;
+        }
+        .sidebar a i { width: 24px; margin-right: 12px; }
+        
+        .main-content { margin-left: 260px; padding: 32px; }
+        
+        .card-modern {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            border: none;
+        }
+        .card-modern .card-header {
+            background: white;
+            border-bottom: 1px solid #f1f5f9;
+            padding: 20px 24px;
+            border-radius: 16px 16px 0 0;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            padding: 12px 16px;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+        
+        .btn-primary { 
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); 
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-weight: 600;
+        }
+        .btn-primary:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(30,60,114,0.3);
+        }
+        
+        .file-drop-zone {
+            border: 2px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .file-drop-zone:hover {
+            border-color: #667eea;
+            background: #f8fafc;
+        }
+        .file-drop-zone i {
+            font-size: 3rem;
+            color: #94a3b8;
+            margin-bottom: 16px;
+        }
+        
+        .badge-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .badge-uploaded { background: #e2e8f0; color: #475569; }
+        .badge-analyzing { background: #fef3c7; color: #92400e; }
+        .badge-analyzed { background: #d1fae5; color: #065f46; }
+        
+        .report-row {
+            transition: all 0.2s;
+        }
+        .report-row:hover {
+            background: #f8fafc;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="p-4 text-center">
+        <div class="bg-white bg-opacity-20 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:60px;height:60px;">
+            <i class="fas fa-user-graduate fa-2x"></i>
+        </div>
+        <h5 class="mb-1">{{ user.full_name }}</h5>
+        <small class="opacity-75">Étudiant</small>
+    </div>
+    <a href="{{ url('dashboard_student') }}"><i class="fas fa-chart-pie"></i> Dashboard</a>
+    <a href="#upload-section"><i class="fas fa-upload"></i> Uploader</a>
+    <a href="#reports-section"><i class="fas fa-file-alt"></i> Mes rapports</a>
+    <a href="{{ url('logout') }}"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+
+    <h2 class="mb-4 fw-bold" style="color:#1e293b;">Tableau de bord Étudiant</h2>
+
+    <!-- Upload Section -->
+    <div class="card-modern mb-4" id="upload-section">
+        <div class="card-header">
+            <h5 class="mb-0 fw-bold"><i class="fas fa-cloud-upload-alt me-2 text-primary"></i>Déposer un rapport PFE</h5>
+        </div>
+        <div class="card-body p-4">
+            
+            {% if error %}
+            <div class="alert alert-danger alert-dismissible fade show rounded-3" style="border:none;">
+                <i class="fas fa-exclamation-circle me-2"></i>{{ error }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endif %}
+            
+            {% if success %}
+            <div class="alert alert-success alert-dismissible fade show rounded-3" style="border:none;">
+                <i class="fas fa-check-circle me-2"></i>{{ success }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data" action="/reports/upload/">
+                {{ csrf_input }}
+                
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Titre du rapport</label>
+                    <input type="text" name="title" class="form-control" placeholder="Ex: PFE - Système de gestion des stages" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Type de rapport</label>
+                    <select name="report_type" class="form-select">
+                        <option value="pfe">Rapport PFE</option>
+                        <option value="stage">Rapport de Stage</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Fichier PDF</label>
+                    <div class="file-drop-zone" onclick="document.getElementById('pdfInput').click()">
+                        <i class="fas fa-file-pdf"></i>
+                        <h5 class="text-muted mb-2">Cliquez ou déposez votre PDF ici</h5>
+                        <p class="text-muted small mb-0">Format accepté: PDF uniquement</p>
+                        <input type="file" id="pdfInput" name="pdf_file" accept=".pdf" style="display:none;" onchange="updateFileName(this)" required>
+                        <p class="mt-2 text-primary fw-semibold" id="fileName"></p>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-upload me-2"></i>Uploader le document
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Reports Section -->
+    <div class="card-modern" id="reports-section">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-bold"><i class="fas fa-file-alt me-2 text-success"></i>Mes rapports</h5>
+            <span class="badge bg-secondary rounded-pill">{{ reports|length }}</span>
+        </div>
+        <div class="card-body p-0">
+            {% if reports %}
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead style="background:#f8fafc;">
+                        <tr>
+                            <th class="ps-4">Titre</th>
+                            <th>Type</th>
+                            <th>Pages</th>
+                            <th>Statut</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in reports %}
+                        <tr class="report-row">
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-file-pdf text-danger me-3 fa-lg"></i>
+                                    <div>
+                                        <div class="fw-semibold">{{ r.title }}</div>
+                                        <small class="text-muted">{{ r.pdf_file.name.split('/')[-1] }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-dark">
+                                    {{ 'PFE' if r.report_type == 'pfe' else 'Stage' }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="fw-semibold">{{ r.page_count or '-' }}</span>
+                                <small class="text-muted">pages</small>
+                            </td>
+                            <td>
+                                <span class="badge-status badge-{{ r.status }}">
+                                    {{ r.get_status_display() }}
+                                </span>
+                            </td>
+                            <td class="text-muted">{{ r.uploaded_at.strftime('%d/%m/%Y') }}</td>
+                            <td>
+                                {% if r.status == 'uploaded' %}
+                                <button onclick="startAnalysis({{ r.id }}, this)" class="btn btn-sm btn-primary py-1 px-3 rounded-pill text-white">
+                                    <i class="fas fa-play me-1"></i>Analyser
+                                </button>
+                                {% elif r.status == 'analyzing' %}
+                                <span id="report-status-{{ r.id }}" class="text-warning fw-semibold">
+                                    <i class="fas fa-spinner fa-spin me-1"></i>En cours...
+                                </span>
+                                {% elif r.status == 'analyzed' %}
+                                <a href="/analysis/result/{{ r.id }}/" class="btn btn-sm btn-success py-1 px-3 rounded-pill text-white">
+                                    <i class="fas fa-chart-bar me-1"></i>Résultats
+                                </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-inbox fa-3x mb-3"></i>
+                <h5 class="text-muted">Aucun rapport</h5>
+                <p class="text-muted small">Uploadez votre premier rapport PFE ci-dessus</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function updateFileName(input) {
+    if (input.files && input.files[0]) {
+        document.getElementById('fileName').textContent = input.files[0].name;
+    }
+}
+
+function startAnalysis(reportId, button) {
+    button.disabled = true;
+    button.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Lancement...';
+
+    fetch(`/analysis/trigger/${reportId}/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': '{{ csrf_token }}',
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status) {
+            // Replace button with spinner & start background polling
+            const parentTd = button.parentElement;
+            parentTd.innerHTML = `
+                <span id="report-status-${reportId}" class="text-warning fw-semibold">
+                    <i class="fas fa-spinner fa-spin me-1"></i>En analyse...
+                </span>
+            `;
+            // Poll status until complete
+            pollReportStatus(reportId, parentTd);
+        } else {
+            alert('Erreur : ' + (data.error || 'Erreur inconnue'));
+            button.disabled = false;
+            button.innerHTML = '<i class="fas fa-play me-1"></i>Analyser';
+        }
+    })
+    .catch(err => {
+        alert('Erreur réseau ou n8n non démarré.');
+        button.disabled = false;
+        button.innerHTML = '<i class="fas fa-play me-1"></i>Analyser';
+    });
+}
+
+function pollReportStatus(reportId, containerElement) {
+    const interval = setInterval(() => {
+        fetch(`/analysis/status/${reportId}/`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'analyzed') {
+                    clearInterval(interval);
+                    containerElement.innerHTML = `
+                        <a href="/analysis/result/${reportId}/" class="btn btn-sm btn-success py-1 px-3 rounded-pill text-white shadow-sm">
+                            <i class="fas fa-chart-bar me-1"></i>Résultats
+                        </a>
+                    `;
+                }
+            })
+            .catch(() => {});
+    }, 4000);
+}
+
+// Auto-start polling on page load for any report currently in "analyzing" status
+document.addEventListener('DOMContentLoaded', () => {
+    {% for r in reports %}
+    {% if r.status == 'analyzing' %}
+        const elem{{ r.id }} = document.getElementById('report-status-{{ r.id }}');
+        if (elem{{ r.id }}) {
+            pollReportStatus({{ r.id }}, elem{{ r.id }}.parentElement);
+        }
+    {% endif %}
+    {% endfor %}
+});
+</script>
+</body>
+</html>

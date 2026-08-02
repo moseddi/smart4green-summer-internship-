@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Analyse du Rapport - {{ report.title }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #111827;
+            --bg-card: #1f2937;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border: #374151;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .btn-secondary:hover {
+            color: var(--text-primary);
+            border-color: var(--text-secondary);
+        }
+
+        /* Status Banner */
+        .status-banner {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .status-analyzing {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .status-analyzed {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        /* Score Cards Grid */
+        .grid-scores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .score-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+
+        .score-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .score-card.global {
+            border-color: var(--accent);
+            background: linear-gradient(145deg, var(--bg-secondary) 0%, rgba(99, 102, 241, 0.05) 100%);
+        }
+
+        .score-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 0.5rem 0;
+        }
+
+        .score-card.global .score-value {
+            color: #818cf8;
+            font-size: 3rem;
+        }
+
+        .score-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Main Content Layout */
+        .layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .panel {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .panel-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 0.75rem;
+        }
+
+        .feedback-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .feedback-section h4 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .feedback-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            white-space: pre-line;
+            background-color: var(--bg-primary);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        /* Sidebar Elements */
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .icon-check { color: var(--success); }
+        .icon-cross { color: var(--danger); }
+
+        .badge-error {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .recommendation-card {
+            background-color: var(--bg-primary);
+            border-left: 3px solid var(--accent);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .recommendation-card p {
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <div>
+            <h1 style="font-size: 1.75rem;">Rapport d'Analyse IA</h1>
+            <p style="color: var(--text-secondary); margin-top: 0.25rem;">{{ report.title }}</p>
+        </div>
+        <a href="{{ url('dashboard_student') }}" class="btn btn-secondary">Retour au Tableau de bord</a>
+    </div>
+
+    {% if report.status == 'analyzing' %}
+    <div class="status-banner status-analyzing">
+        <span>🔄 L'analyse de votre rapport par l'IA est en cours. Veuillez patienter...</span>
+        <button onclick="window.location.reload();" class="btn" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Actualiser</button>
+    </div>
+    {% elif report.status == 'analyzed' and analysis %}
+    <div class="status-banner status-analyzed">
+        <span>✅ Analyse complétée avec succès le {{ report.analyzed_at.strftime('%d/%m/%Y à %H:%M') }}.</span>
+    </div>
+
+    <!-- Scores Summary -->
+    <div class="grid-scores">
+        <div class="score-card global">
+            <div class="score-value">
+                {% if analysis.global_score is not none %}
+                    {{ analysis.global_score }}/20
+                {% else %}
+                    -
+                {% endif %}
+            </div>
+            <div class="score-label">Note Globale</div>
+        </div>
+        <div class="score-card">
+            <div class="score-value">
+                {% if analysis.structure_score is not none %}
+                    {{ analysis.structure_score }}/20
+                {% else %}
+                    -
+                {% endif %}
+            </div>
+            <div class="score-label">Structure</div>
+        </div>
+        <div class="score-card">
+            <div class="score-value">
+                {% if analysis.conception_score is not none %}
+                    {{ analysis.conception_score }}/20
+                {% else %}
+                    -
+                {% endif %}
+            </div>
+            <div class="score-label">Conception UML</div>
+        </div>
+        <div class="score-card">
+            <div class="score-value">
+                {% if analysis.content_score is not none %}
+                    {{ analysis.content_score }}/20
+                {% else %}
+                    -
+                {% endif %}
+            </div>
+            <div class="score-label">Contenu</div>
+        </div>
+        <div class="score-card">
+            <div class="score-value">
+                {% if analysis.writing_score is not none %}
+                    {{ analysis.writing_score }}/20
+                {% else %}
+                    -
+                {% endif %}
+            </div>
+            <div class="score-label">Orthographe & Style</div>
+        </div>
+    </div>
+
+    <!-- Detailed content layout -->
+    <div class="layout">
+        <!-- Main details -->
+        <div>
+            <div class="panel">
+                <h3 class="panel-title">Évaluation Détaillée</h3>
+                
+                <div class="feedback-section">
+                    <h4>Structure générale du document</h4>
+                    <div class="feedback-text">{{ analysis.structure_feedback|default('Aucun retour') }}</div>
+                </div>
+
+                <div class="feedback-section">
+                    <h4>Conception & Modélisation (UML, diagrammes...)</h4>
+                    <div class="feedback-text">{{ analysis.conception_feedback|default('Aucun retour') }}</div>
+                </div>
+
+                <div class="feedback-section">
+                    <h4>Qualité du contenu technique</h4>
+                    <div class="feedback-text">{{ analysis.content_feedback|default('Aucun retour') }}</div>
+                </div>
+
+                <div class="feedback-section">
+                    <h4>Qualité de rédaction (Orthographe, grammaire, style)</h4>
+                    <div class="feedback-text">{{ analysis.writing_feedback|default('Aucun retour') }}</div>
+                </div>
+            </div>
+
+            {% if analysis.auto_summary %}
+            <div class="panel">
+                <h3 class="panel-title">Résumé Automatique du Rapport</h3>
+                <div class="feedback-text">{{ analysis.auto_summary }}</div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Sidebar diagnostics -->
+        <div>
+            <div class="panel">
+                <h3 class="panel-title">Sections Détectées</h3>
+                {% for section in analysis.detected_sections %}
+                <div class="list-item">
+                    <span class="icon-check">✓</span>
+                    <span>{{ section }}</span>
+                </div>
+                {% else %}
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Aucune section standard détectée</p>
+                {% endfor %}
+            </div>
+
+            {% if analysis.missing_sections %}
+            <div class="panel">
+                <h3 class="panel-title" style="border-left-color: var(--danger);">Sections Manquantes</h3>
+                {% for section in analysis.missing_sections %}
+                <div class="list-item">
+                    <span class="icon-cross">✗</span>
+                    <span style="color: #fca5a5;">{{ section }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="panel">
+                <h3 class="panel-title">Orthographe</h3>
+                <div style="margin-bottom: 1rem;">
+                    <span class="badge-error">{{ analysis.spelling_error_count }} fautes d'orthographe détectées</span>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Les fautes et suggestions détaillées se trouvent dans la section de rédaction à gauche.</p>
+            </div>
+
+            {% if analysis.recommendations %}
+            <div class="panel">
+                <h3 class="panel-title" style="border-left-color: var(--warning);">Recommandations Clés</h3>
+                {% for rec in analysis.recommendations %}
+                <div class="recommendation-card">
+                    <p>{{ rec }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% else %}
+    <div class="panel" style="text-align: center; padding: 4rem 2rem;">
+        <h3 style="margin-bottom: 1rem;">Aucune analyse disponible</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Ce rapport n'a pas encore été analysé par le système.</p>
+        <form action="{{ url('trigger_analysis', args=[report.id]) }}" method="POST" style="display: inline-block;">
+            <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+            <button type="submit" class="btn">Lancer l'analyse automatique</button>
+        </form>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

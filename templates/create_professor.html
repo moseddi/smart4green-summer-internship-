@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Créer Professeur — PFE Analyser</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background: #f0f4f8; }
+        .form-card {
+            max-width: 500px;
+            margin: 60px auto;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+        .brand { color: #1e3c72; font-weight: 700; }
+        .btn-primary { background: #1e3c72; border: none; }
+        .btn-primary:hover { background: #2a5298; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card form-card p-4">
+        <div class="text-center mb-4">
+            <i class="fas fa-chalkboard-teacher fa-3x text-primary mb-2"></i>
+            <h3 class="brand">Créer un Professeur</h3>
+            <p class="text-muted">Admin uniquement</p>
+        </div>
+
+        {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+
+        {% if success %}
+        <div class="alert alert-success">{{ success }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url('create_professor') }}">
+            {{ csrf_input }}
+            <div class="mb-3">
+                <label class="form-label">Nom complet</label>
+                <input type="text" name="full_name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Département</label>
+                <input type="text" name="department" class="form-control" value="Informatique">
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="fas fa-plus"></i> Créer le professeur
+            </button>
+        </form>
+
+        <div class="text-center mt-3">
+            <a href="{{ url('dashboard_admin') }}">← Retour au dashboard</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
