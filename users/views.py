@@ -59,6 +59,10 @@ def logout_view(request):
     return redirect('login')
 
 
+from django.views.decorators.cache import never_cache
+
+
+@never_cache
 @login_required
 def dashboard_student(request):
     return render(request, 'dashboards/student.html', {
