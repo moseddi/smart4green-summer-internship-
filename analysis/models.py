@@ -18,13 +18,19 @@ class AIAnalysis(models.Model):
     detected_sections = models.JSONField(default=list)
     auto_summary = models.TextField(blank=True, null=True)
     spelling_error_count = models.IntegerField(default=0)
+    spelling_details = models.JSONField(default=list)
     recommendations = models.JSONField(default=list)
+    previous_score = models.FloatField(null=True, blank=True)
+    score_delta = models.FloatField(null=True, blank=True)
     raw_response = models.JSONField(null=True, blank=True)
     analyzed_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"Analysis — {self.report.title}"
 
+
+import hashlib
+import json
 
 class AuditTrail(models.Model):
     action = models.CharField(max_length=255)
@@ -35,6 +41,25 @@ class AuditTrail(models.Model):
     hash = models.CharField(max_length=255)
     previous_hash = models.CharField(max_length=255, default='0')
     timestamp = models.DateTimeField(auto_now_add=True)
+
+    @classmethod
+    def log_event(cls, action, user, target_model, target_id, data=None):
+        """Creates a chained SHA-256 hash block linked to the previous block"""
+        last_event = cls.objects.order_by('-id').first()
+        prev_hash = last_event.hash if last_event else '0'
+
+        payload_str = f"{action}:{user.id if user else 'system'}:{target_model}:{target_id}:{json.dumps(data or {}, sort_keys=True)}:{prev_hash}"
+        current_hash = hashlib.sha256(payload_str.encode('utf-8')).hexdigest()
+
+        return cls.objects.create(
+            action=action,
+            performed_by=user,
+            target_model=target_model,
+            target_id=target_id,
+            data=data,
+            hash=current_hash,
+            previous_hash=prev_hash
+        )
 
     def __str__(self):
         return f"{self.action} — {self.timestamp}"

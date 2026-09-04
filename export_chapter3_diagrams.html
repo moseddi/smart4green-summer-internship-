@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exportateur Images Chapitre 3 - PFE Analyser</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f1f5f9;
+      margin: 0;
+      padding: 30px;
+      color: #1e293b;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .header {
+      background: white;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      margin-bottom: 25px;
+      text-align: center;
+    }
+    h1 { margin: 0 0 10px 0; color: #1e3a8a; font-size: 24px; }
+    p { margin: 0 0 15px 0; color: #64748b; font-size: 15px; }
+    .btn-all {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      transition: all 0.2s ease;
+    }
+    .btn-all:hover {
+      background: #059669;
+      transform: translateY(-2px);
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.06);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .btn-single {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-single:hover {
+      background: #1d4ed8;
+    }
+    .preview-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 15px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .preview-box svg {
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>📥 Téléchargement des Figures du Chapitre 3 (Conception)</h1>
+    <p>Cliquez ci-dessous pour télécharger directement les 3 diagrammes haute résolution (PNG) nécessaires pour le Chapitre 3.</p>
+    <button class="btn-all" onclick="downloadAllChapter3()">⚡ TÉLÉCHARGER LES 3 IMAGES DU CHAPITRE 3</button>
+  </div>
+
+  <!-- Fig 3.5: Inférence Locale Mistral 7B -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Figure 3.5 : Pipeline d'inférence LLM locale via Ollama (<code>llm_inference_local.png</code>)</span>
+      <button class="btn-single" onclick="downloadPng('svg-llm', 'llm_inference_local.png')">Télécharger PNG</button>
+    </div>
+    <div class="preview-box">
+      <svg id="svg-llm" width="900" height="420" viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100%" height="100%" fill="#ffffff"/>
+        <defs>
+          <filter id="c3-sh-1" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+            <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+          </filter>
+          <marker id="c3-arr-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb" />
+          </marker>
+          <marker id="c3-arr-ret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#10b981" />
+          </marker>
+        </defs>
+
+        <text x="450" y="36" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="bold" fill="#0f172a">Architecture d'Inférence Locale du LLM via Ollama</text>
+        <text x="450" y="60" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#64748b">Isolation complète sur l'hôte, zéro fuite de données vers des API cloud tierces</text>
+
+        <!-- Block 1: Django Backend -->
+        <g transform="translate(40, 100)" filter="url(#c3-sh-1)">
+          <rect width="230" height="250" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+          <rect width="230" height="42" rx="10" fill="#2563eb"/>
+          <rect y="32" width="230" height="10" fill="#2563eb"/>
+          <text x="115" y="27" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">Backend Django</text>
+          
+          <rect x="15" y="60" width="200" height="50" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="115" y="82" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e40af">Agent d'Audit PFE</text>
+          <text x="115" y="100" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569">Préparation Prompt &amp; Contexte</text>
+
+          <rect x="15" y="125" width="200" height="50" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+          <text x="115" y="147" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155">Client HTTP requests</text>
+          <text x="115" y="165" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#64748b">Session synchrone/asynchrone</text>
+
+          <rect x="15" y="190" width="200" height="45" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+          <text x="115" y="210" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="bold" fill="#166534">Parsage JSON Strict</text>
+          <text x="115" y="225" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10" fill="#15803d">Notes, critères &amp; faiblesses</text>
+        </g>
+
+        <!-- Arrows Django <-> Ollama -->
+        <path d="M 270 170 L 338 170" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#c3-arr-1)"/>
+        <text x="305" y="155" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="bold" fill="#2563eb">POST /api/generate</text>
+        <text x="305" y="195" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10" fill="#64748b">{model, prompt, format}</text>
+
+        <path d="M 338 270 L 270 270" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#c3-arr-ret)"/>
+        <text x="305" y="260" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="bold" fill="#10b981">Réponse JSON</text>
+        <text x="305" y="295" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10" fill="#64748b">Évaluation structurée</text>
+
+        <!-- Block 2: Ollama Runtime -->
+        <g transform="translate(340, 100)" filter="url(#c3-sh-1)">
+          <rect width="250" height="250" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+          <rect width="250" height="42" rx="10" fill="#334155"/>
+          <rect y="32" width="250" height="10" fill="#334155"/>
+          <text x="125" y="27" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">Serveur Démon Ollama</text>
+
+          <rect x="20" y="60" width="210" height="45" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="125" y="80" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e293b">Serveur HTTP REST API</text>
+          <text x="125" y="96" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#64748b">Port 11434 (localhost)</text>
+
+          <rect x="20" y="120" width="210" height="50" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+          <text x="125" y="142" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155">Gestionnaire de Contexte</text>
+          <text x="125" y="159" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#64748b">Allocation mémoire &amp; VRAM</text>
+
+          <rect x="20" y="185" width="210" height="45" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="125" y="205" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Moteur llama.cpp</text>
+          <text x="125" y="221" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10" fill="#64748b">Optimisations CPU / CUDA</text>
+        </g>
+
+        <!-- Arrow Ollama -> Model -->
+        <path d="M 590 225 L 658 225" fill="none" stroke="#6366f1" stroke-width="2.5" marker-end="url(#c3-arr-1)"/>
+        <text x="625" y="210" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="bold" fill="#4f46e5">Chargement</text>
+
+        <!-- Block 3: Model Mistral -->
+        <g transform="translate(660, 100)" filter="url(#c3-sh-1)">
+          <rect width="200" height="250" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="2"/>
+          <rect width="200" height="42" rx="10" fill="#4f46e5"/>
+          <rect y="32" width="200" height="10" fill="#4f46e5"/>
+          <text x="100" y="27" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">Modèle LLM</text>
+
+          <rect x="15" y="60" width="170" height="70" rx="6" fill="#eef2ff" stroke="#c7d2fe"/>
+          <text x="100" y="85" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#3730a3">Mistral 7B</text>
+          <text x="100" y="103" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#4338ca">Instruct v0.2</text>
+          <text x="100" y="119" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10" fill="#6b7280">Quantification 4-bit (Q4_K_M)</text>
+
+          <rect x="15" y="145" width="170" height="85" rx="6" fill="#faf5ff" stroke="#e9d5ff"/>
+          <text x="100" y="167" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="bold" fill="#6b21a8">Avantages Clés :</text>
+          <text x="100" y="187" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10" fill="#4a044e">• Zéro coût d'API</text>
+          <text x="100" y="202" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10" fill="#4a044e">• Confidentialité totale</text>
+          <text x="100" y="217" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10" fill="#4a044e">• Exécution 100% hors ligne</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Fig 3.6: Architecture RAG ChromaDB -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Figure 3.6 : Architecture RAG avec ChromaDB (<code>rag_mechanism_chromadb.png</code>)</span>
+      <button class="btn-single" onclick="downloadPng('svg-rag', 'rag_mechanism_chromadb.png')">Télécharger PNG</button>
+    </div>
+    <div class="preview-box">
+      <svg id="svg-rag" width="940" height="440" viewBox="0 0 940 440" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100%" height="100%" fill="#ffffff"/>
+        <defs>
+          <filter id="c3-sh-2" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+            <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+          </filter>
+          <marker id="c3-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb" />
+          </marker>
+          <marker id="c3-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#10b981" />
+          </marker>
+        </defs>
+
+        <text x="470" y="36" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="bold" fill="#0f172a">Architecture du Mécanisme RAG (Retrieval-Augmented Generation)</text>
+        <text x="470" y="60" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#64748b">Indexation vectorielle des grilles d'évaluation et injection contextuelle pour l'audit</text>
+
+        <!-- Phase 1: Ingestion & Embedding -->
+        <g transform="translate(30, 95)" filter="url(#c3-sh-2)">
+          <rect width="260" height="305" rx="10" fill="#ffffff" stroke="#0ea5e9" stroke-width="2"/>
+          <rect width="260" height="38" rx="10" fill="#0ea5e9"/>
+          <rect y="28" width="260" height="10" fill="#0ea5e9"/>
+          <text x="130" y="25" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">1. Indexation des Grilles Officielles</text>
+
+          <rect x="15" y="55" width="230" height="55" rx="6" fill="#f0f9ff" stroke="#bae6fd"/>
+          <text x="130" y="78" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="bold" fill="#0369a1">Grilles &amp; Critères PDF</text>
+          <text x="130" y="96" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#0284c7">Upload par l'Admin ou Développeur</text>
+
+          <path d="M 130 110 L 130 130" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#c3-arr-blue)"/>
+
+          <rect x="15" y="135" width="230" height="65" rx="6" fill="#f0f9ff" stroke="#bae6fd"/>
+          <text x="130" y="157" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="bold" fill="#0369a1">Découpage (Chunking)</text>
+          <text x="130" y="174" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569">Fenêtre : 500 tokens</text>
+          <text x="130" y="189" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569">Recouvrement (Overlap) : 50 tokens</text>
+
+          <path d="M 130 200 L 130 220" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#c3-arr-blue)"/>
+
+          <rect x="15" y="225" width="230" height="60" rx="6" fill="#e0f2fe" stroke="#7dd3fc"/>
+          <text x="130" y="247" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="bold" fill="#0369a1">Modèle d'Embeddings</text>
+          <text x="130" y="263" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#0284c7">all-MiniLM-L6-v2</text>
+          <text x="130" y="277" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10" fill="#64748b">Vecteurs denses 384 dimensions</text>
+        </g>
+
+        <!-- Arrow 1 -> ChromaDB -->
+        <path d="M 290 255 L 348 255" fill="none" stroke="#0ea5e9" stroke-width="2.5" marker-end="url(#c3-arr-blue)"/>
+
+        <!-- ChromaDB Core Storage -->
+        <g transform="translate(350, 115)" filter="url(#c3-sh-2)">
+          <rect width="240" height="260" rx="12" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+          <rect width="240" height="42" rx="12" fill="#8b5cf6"/>
+          <rect y="32" width="240" height="10" fill="#8b5cf6"/>
+          <text x="120" y="27" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">Base Vectorielle ChromaDB</text>
+
+          <rect x="15" y="60" width="210" height="55" rx="6" fill="#f5f3ff" stroke="#ddd6fe"/>
+          <text x="120" y="82" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="bold" fill="#6d28d9">Index Vectoriel HNSW</text>
+          <text x="120" y="99" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#7c3aed">Recherche k-NN ultra-rapide</text>
+
+          <rect x="15" y="125" width="210" height="55" rx="6" fill="#f5f3ff" stroke="#ddd6fe"/>
+          <text x="120" y="147" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="bold" fill="#6d28d9">Similarité Cosinus</text>
+          <text x="120" y="165" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#7c3aed">Top-k fragments pertinents</text>
+
+          <rect x="15" y="190" width="210" height="55" rx="6" fill="#faf5ff" stroke="#e9d5ff"/>
+          <text x="120" y="212" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="bold" fill="#4c1d95">Persistance Locale</text>
+          <text x="120" y="228" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10" fill="#6b7280">Stockage SQLite + binaires parquet</text>
+        </g>
+
+        <!-- Phase 2: Retrieval & LLM Generation -->
+        <g transform="translate(650, 95)" filter="url(#c3-sh-2)">
+          <rect width="260" height="305" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+          <rect width="260" height="38" rx="10" fill="#10b981"/>
+          <rect y="28" width="260" height="10" fill="#10b981"/>
+          <text x="130" y="25" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">2. Évaluation Augmentée</text>
+
+          <rect x="15" y="55" width="230" height="55" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/>
+          <text x="130" y="77" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="bold" fill="#047857">Rapport PFE Déposé</text>
+          <text x="130" y="95" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#059669">Extraction du texte de l'étudiant</text>
+
+          <path d="M 130 110 L 130 130" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#c3-arr-green)"/>
+
+          <rect x="15" y="135" width="230" height="65" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/>
+          <text x="130" y="157" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="bold" fill="#047857">Prompt Augmenté</text>
+          <text x="130" y="174" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569">[Rapport Étudiant] +</text>
+          <text x="130" y="189" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#047857">[Critères RAG Extraits]</text>
+
+          <path d="M 130 200 L 130 220" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#c3-arr-green)"/>
+
+          <rect x="15" y="225" width="230" height="60" rx="6" fill="#d1fae5" stroke="#6ee7b7"/>
+          <text x="130" y="247" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="bold" fill="#065f46">Audit Précis &amp; Sans Hallucination</text>
+          <text x="130" y="265" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#047857">Score conforme aux barèmes réels</text>
+        </g>
+
+        <!-- Dynamic Query & Context Flow -->
+        <path d="M 650 170 L 598 170" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#c3-arr-blue)"/>
+        <text x="624" y="158" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="bold" fill="#7c3aed">Requête</text>
+
+        <path d="M 598 280 L 650 280" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#c3-arr-green)"/>
+        <text x="624" y="272" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="bold" fill="#059669">Contexte RAG</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Fig 3.7: Diagramme de Séquence Pipeline -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Figure 3.7 : Diagramme de séquence du pipeline d'évaluation (<code>sequence_diagram_pipeline.png</code>)</span>
+      <button class="btn-single" onclick="downloadPng('svg-seq', 'sequence_diagram_pipeline.png')">Télécharger PNG</button>
+    </div>
+    <div class="preview-box">
+      <svg id="svg-seq" width="940" height="580" viewBox="0 0 940 580" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100%" height="100%" fill="#ffffff"/>
+        <defs>
+          <filter id="c3-sh-3" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+            <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+          </filter>
+          <marker id="c3-seq-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb" />
+          </marker>
+          <marker id="c3-seq-ret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#10b981" />
+          </marker>
+        </defs>
+
+        <text x="470" y="32" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="19" font-weight="bold" fill="#0f172a">Diagramme de Séquence : Soumission et Pipeline d'Analyse RAG</text>
+        <text x="470" y="52" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#64748b">Orchestration asynchrone : Étudiant, Django, Pipeline d'audit et LLM local</text>
+
+        <!-- Actors & Lifelines -->
+        <g transform="translate(30, 75)">
+          <rect width="120" height="40" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="60" y="25" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e40af">Étudiant</text>
+          <line x1="60" y1="40" x2="60" y2="475" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 4"/>
+        </g>
+
+        <g transform="translate(210, 75)">
+          <rect width="130" height="40" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="65" y="25" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e40af">Django App</text>
+          <line x1="65" y1="40" x2="65" y2="475" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 4"/>
+        </g>
+
+        <g transform="translate(390, 75)">
+          <rect width="140" height="40" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="70" y="25" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e40af">Audit Pipeline</text>
+          <line x1="70" y1="40" x2="70" y2="475" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 4"/>
+        </g>
+
+        <g transform="translate(590, 75)">
+          <rect width="140" height="40" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
+          <text x="70" y="25" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#6d28d9">ChromaDB</text>
+          <line x1="70" y1="40" x2="70" y2="475" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 4"/>
+        </g>
+
+        <g transform="translate(770, 75)">
+          <rect width="140" height="40" rx="8" fill="#f0fdf4" stroke="#10b981" stroke-width="2"/>
+          <text x="70" y="25" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="bold" fill="#047857">Ollama (Mistral)</text>
+          <line x1="70" y1="40" x2="70" y2="475" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 4"/>
+        </g>
+
+        <!-- Activations -->
+        <rect x="85" y="140" width="10" height="285" fill="#bfdbfe"/>
+        <rect x="270" y="145" width="10" height="270" fill="#bfdbfe"/>
+        <rect x="455" y="175" width="10" height="215" fill="#bfdbfe"/>
+        <rect x="655" y="235" width="10" height="50" fill="#ddd6fe"/>
+        <rect x="835" y="315" width="10" height="60" fill="#bbf7d0"/>
+
+        <!-- Messages -->
+        <path d="M 95 150 L 265 150" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#c3-seq-arr)"/>
+        <text x="180" y="142" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e293b">1. upload_pfe_pdf(file)</text>
+
+        <path d="M 280 160 C 315 160 315 175 280 175" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#c3-seq-arr)"/>
+        <text x="320" y="172" font-family="'Segoe UI', Arial, sans-serif" font-size="10" fill="#475569">Calcul SHA-256</text>
+
+        <path d="M 280 190 L 450 190" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#c3-seq-arr)"/>
+        <text x="365" y="184" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e293b">2. trigger_evaluation(report_id)</text>
+
+        <path d="M 465 205 C 505 205 505 220 465 220" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#c3-seq-arr)"/>
+        <text x="510" y="217" font-family="'Segoe UI', Arial, sans-serif" font-size="10" fill="#475569">Extraction pdfplumber</text>
+
+        <path d="M 465 240 L 650 240" fill="none" stroke="#8b5cf6" stroke-width="2" marker-end="url(#c3-seq-arr)"/>
+        <text x="560" y="234" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="bold" fill="#6d28d9">3. query_rubrics(sections, k=5)</text>
+
+        <path d="M 650 280 L 465 280" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#c3-seq-arr)"/>
+        <text x="560" y="274" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#6d28d9">4. return relevant_chunks</text>
+
+        <path d="M 465 320 L 830 320" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#c3-seq-arr)"/>
+        <text x="650" y="314" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="bold" fill="#047857">5. POST /api/generate (prompt + rubrics)</text>
+
+        <path d="M 830 370 L 465 370" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#c3-seq-ret)"/>
+        <text x="650" y="364" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#047857">6. JSON: {global_score, criteria_eval, suggestions}</text>
+
+        <path d="M 455 395 L 280 395" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#c3-seq-arr)"/>
+        <text x="365" y="389" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#1e293b">7. save_audit_results()</text>
+
+        <path d="M 270 420 L 95 420" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#c3-seq-ret)"/>
+        <text x="180" y="414" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="bold" fill="#059669">8. Affichage rapport &amp; recommandations</text>
+      </svg>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function downloadPng(svgId, filename) {
+    const svgElement = document.getElementById(svgId);
+    const svgString = new XMLSerializer().serializeToString(svgElement);
+    const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+    const URL = window.URL || window.webkitURL || window;
+    const blobURL = URL.createObjectURL(blob);
+    
+    const image = new Image();
+    image.onload = () => {
+      const scale = 2; // High Resolution 300 DPI
+      const canvas = document.createElement('canvas');
+      canvas.width = svgElement.viewBox.baseVal.width * scale;
+      canvas.height = svgElement.viewBox.baseVal.height * scale;
+      const context = canvas.getContext('2d');
+      
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      
+      const pngURL = canvas.toDataURL('image/png');
+      const downloadLink = document.createElement('a');
+      downloadLink.href = pngURL;
+      downloadLink.download = filename;
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      document.body.removeChild(downloadLink);
+      URL.revokeObjectURL(blobURL);
+    };
+    image.src = blobURL;
+  }
+
+  function downloadAllChapter3() {
+    const images = [
+      { id: 'svg-llm', name: 'llm_inference_local.png' },
+      { id: 'svg-rag', name: 'rag_mechanism_chromadb.png' },
+      { id: 'svg-seq', name: 'sequence_diagram_pipeline.png' }
+    ];
+
+    images.forEach((item, index) => {
+      setTimeout(() => {
+        downloadPng(item.id, item.name);
+      }, index * 400);
+    });
+  }
+</script>
+
+</body>
+</html>

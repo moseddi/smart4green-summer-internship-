@@ -12,6 +12,7 @@ def upload_report(request):
     
     if request.method == 'POST':
         title = request.POST.get('title')
+        report_type = request.POST.get('report_type', 'pfe')
         pdf = request.FILES.get('pdf_file')
         
         if not pdf or not pdf.name.endswith('.pdf'):
@@ -24,6 +25,7 @@ def upload_report(request):
         report = PFEReport.objects.create(
             student=request.user,
             title=title,
+            report_type=report_type,
             pdf_file=pdf,
             status='uploaded'
         )
@@ -62,3 +64,17 @@ def my_reports(request):
         'user': request.user,
         'reports': reports
     })
+
+
+@login_required
+def delete_report(request, report_id):
+    from django.shortcuts import get_object_or_404
+    report = get_object_or_404(PFEReport, id=report_id, student=request.user)
+    if report.pdf_file:
+        try:
+            report.pdf_file.delete(save=False)
+        except Exception:
+            pass
+    report.delete()
+    return redirect('dashboard_student')
+

@@ -203,8 +203,8 @@
                             <th class="ps-4">Titre</th>
                             <th>Type</th>
                             <th>Pages</th>
-                            <th>Statut</th>
-                            <th>Date</th>
+                            <th>Statut IA</th>
+                            <th>Date d'Upload</th>
                             <th>Action</th>
                         </tr>
                     </thead>
@@ -221,7 +221,7 @@
                                 </div>
                             </td>
                             <td>
-                                <span class="badge bg-light text-dark">
+                                <span class="badge bg-light text-dark border">
                                     {{ 'PFE' if r.report_type == 'pfe' else 'Stage' }}
                                 </span>
                             </td>
@@ -236,19 +236,24 @@
                             </td>
                             <td class="text-muted">{{ r.uploaded_at.strftime('%d/%m/%Y') }}</td>
                             <td>
-                                {% if r.status == 'uploaded' %}
-                                <button onclick="startAnalysis({{ r.id }}, this)" class="btn btn-sm btn-primary py-1 px-3 rounded-pill text-white">
-                                    <i class="fas fa-play me-1"></i>Analyser
-                                </button>
-                                {% elif r.status == 'analyzing' %}
-                                <span id="report-status-{{ r.id }}" class="text-warning fw-semibold">
-                                    <i class="fas fa-spinner fa-spin me-1"></i>En cours...
-                                </span>
-                                {% elif r.status == 'analyzed' %}
-                                <a href="/analysis/result/{{ r.id }}/" class="btn btn-sm btn-success py-1 px-3 rounded-pill text-white">
-                                    <i class="fas fa-chart-bar me-1"></i>Résultats
-                                </a>
-                                {% endif %}
+                                <div class="d-flex align-items-center gap-2">
+                                    {% if r.status == 'uploaded' %}
+                                    <button onclick="openDomainModal({{ r.id }}, this)" class="btn btn-sm btn-primary py-1 px-3 rounded-pill text-white">
+                                        <i class="fas fa-play me-1"></i>Analyser
+                                    </button>
+                                    {% elif r.status == 'analyzing' %}
+                                    <span id="report-status-{{ r.id }}" class="text-warning fw-semibold">
+                                        <i class="fas fa-spinner fa-spin me-1"></i>En cours...
+                                    </span>
+                                    {% elif r.status == 'analyzed' %}
+                                    <a href="/analysis/result/{{ r.id }}/" class="btn btn-sm btn-success py-1 px-3 rounded-pill text-white">
+                                        <i class="fas fa-chart-bar me-1"></i>Résultats
+                                    </a>
+                                    {% endif %}
+                                    <a href="/reports/delete/{{ r.id }}/" onclick="return confirm('Voulez-vous vraiment supprimer ce rapport ?');" class="btn btn-sm btn-outline-danger py-1 px-2 rounded-circle" title="Supprimer">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                         {% endfor %}
@@ -267,6 +272,45 @@
 
 </div>
 
+<!-- Domain Selection Modal -->
+<div class="modal fade" id="domainModal" tabindex="-1" aria-labelledby="domainModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:16px; background:#1a2236; border: 1px solid rgba(255,255,255,0.1);">
+      <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+        <h5 class="modal-title text-white" id="domainModalLabel"><i class="fas fa-graduation-cap me-2 text-primary"></i>Domaine du rapport</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <p class="text-muted mb-3">Sélectionnez le domaine de <strong class="text-white">ce rapport spécifique</strong> pour adapter l'évaluation IA :</p>
+        <div class="d-grid gap-2" id="domainChoices">
+          <button class="btn btn-outline-primary text-start p-3 domain-btn" data-domain="informatique" onclick="selectDomain('informatique')">
+            <div class="fw-bold">💻 Informatique / Développement logiciel</div>
+            <small class="text-muted">Évalue : UML, architecture logicielle, base de données, code, conception</small>
+          </button>
+          <button class="btn btn-outline-warning text-start p-3 domain-btn" data-domain="genie_industriel" onclick="selectDomain('genie_industriel')">
+            <div class="fw-bold">⚙️ Génie Industriel / Électronique</div>
+            <small class="text-muted">Évalue : analyse fonctionnelle, SADT, diagramme pieuvre, CMS, schémas techniques</small>
+          </button>
+          <button class="btn btn-outline-success text-start p-3 domain-btn" data-domain="mecanique" onclick="selectDomain('mecanique')">
+            <div class="fw-bold">🔧 Mécanique / Génie mécanique</div>
+            <small class="text-muted">Évalue : plans techniques, dimensionnement, simulations, dessins industriels</small>
+          </button>
+          <button class="btn btn-outline-secondary text-start p-3 domain-btn" data-domain="autre" onclick="selectDomain('autre')">
+            <div class="fw-bold">📚 Autre domaine</div>
+            <small class="text-muted">Évaluation générale de la structure, contenu et rédaction</small>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer" style="border-top: 1px solid rgba(255,255,255,0.1);">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-primary" id="confirmAnalyseBtn" onclick="confirmAnalysis()" disabled>
+          <i class="fas fa-play me-1"></i>Lancer l'analyse
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 function updateFileName(input) {
@@ -275,7 +319,34 @@ function updateFileName(input) {
     }
 }
 
-function startAnalysis(reportId, button) {
+let _currentReportId = null;
+let _currentButton = null;
+let _selectedDomain = null;
+
+function openDomainModal(reportId, button) {
+    _currentReportId = reportId;
+    _currentButton = button;
+    _selectedDomain = null;
+    document.getElementById('confirmAnalyseBtn').disabled = true;
+    document.querySelectorAll('.domain-btn').forEach(b => b.classList.remove('active'));
+    new bootstrap.Modal(document.getElementById('domainModal')).show();
+}
+
+function selectDomain(domain) {
+    _selectedDomain = domain;
+    document.querySelectorAll('.domain-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.domain === domain);
+    });
+    document.getElementById('confirmAnalyseBtn').disabled = false;
+}
+
+function confirmAnalysis() {
+    if (!_selectedDomain || !_currentReportId) return;
+    bootstrap.Modal.getInstance(document.getElementById('domainModal')).hide();
+    startAnalysis(_currentReportId, _currentButton, _selectedDomain);
+}
+
+function startAnalysis(reportId, button, domain) {
     button.disabled = true;
     button.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Lancement...';
 
@@ -284,19 +355,18 @@ function startAnalysis(reportId, button) {
         headers: {
             'X-CSRFToken': '{{ csrf_token }}',
             'Content-Type': 'application/json'
-        }
+        },
+        body: JSON.stringify({ domain: domain })
     })
     .then(response => response.json())
     .then(data => {
         if (data.status) {
-            // Replace button with spinner & start background polling
             const parentTd = button.parentElement;
             parentTd.innerHTML = `
                 <span id="report-status-${reportId}" class="text-warning fw-semibold">
                     <i class="fas fa-spinner fa-spin me-1"></i>En analyse...
                 </span>
             `;
-            // Poll status until complete
             pollReportStatus(reportId, parentTd);
         } else {
             alert('Erreur : ' + (data.error || 'Erreur inconnue'));

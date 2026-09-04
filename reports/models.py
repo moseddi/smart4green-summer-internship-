@@ -12,10 +12,17 @@ class PFEReport(models.Model):
         ('analyzing', 'En analyse'),
         ('analyzed', 'Analysé'),
     )
+    DOMAINS = (
+        ('informatique', 'Informatique / Développement logiciel'),
+        ('genie_industriel', 'Génie Industriel / Électronique'),
+        ('mecanique', 'Mécanique / Génie mécanique'),
+        ('autre', 'Autre domaine'),
+    )
 
     student = models.ForeignKey(User, on_delete=models.CASCADE, related_name='reports')
     title = models.CharField(max_length=500)
     report_type = models.CharField(max_length=20, choices=REPORT_TYPES, default='pfe')
+    domain = models.CharField(max_length=50, choices=DOMAINS, default='informatique')
     description = models.TextField(blank=True, null=True)
     pdf_file = models.FileField(upload_to='reports/pdfs/%Y/%m/')
     extracted_text = models.TextField(blank=True, null=True)

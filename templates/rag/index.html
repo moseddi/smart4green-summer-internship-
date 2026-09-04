@@ -216,10 +216,17 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="content">Contenu textuel du document</label>
-                        <textarea id="content" class="form-control" placeholder="Collez le texte ou la grille ici..." required></textarea>
+                        <label for="pdf_file">📄 Fichier PDF officiel (Recommandé)</label>
+                        <input type="file" id="pdf_file" class="form-control" accept=".pdf">
+                        <small style="color: #94a3b8; font-size: 0.8rem; display: block; margin-top: 5px;">
+                            Téléversez votre PDF : le texte sera extrait automatiquement par <code>pdfplumber</code> et indexé dans ChromaDB.
+                        </small>
                     </div>
-                    <button type="submit" class="btn" style="width: 100%;">Ajouter et Indexer</button>
+                    <div class="form-group">
+                        <label for="content">Ou saisir / coller le texte directement</label>
+                        <textarea id="content" class="form-control" placeholder="Collez le texte ou la grille ici si vous n'avez pas de PDF..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Ajouter et Indexer dans ChromaDB</button>
                 </form>
             </div>
         </div>
@@ -263,11 +270,24 @@
         const title = document.getElementById('title').value;
         const doc_type = document.getElementById('doc_type').value;
         const content = document.getElementById('content').value;
+        const pdfFile = document.getElementById('pdf_file').files[0];
+
+        if (!pdfFile && !content.trim()) {
+            alert('Veuillez soit téléverser un fichier PDF, soit saisir du texte.');
+            return;
+        }
         
         const formData = new FormData();
         formData.append('title', title);
         formData.append('doc_type', doc_type);
         formData.append('content', content);
+        if (pdfFile) {
+            formData.append('pdf_file', pdfFile);
+        }
+        
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Extraction & Indexation en cours...';
         
         fetch('{{ url("rag_add_document") }}', {
             method: 'POST',
@@ -279,13 +299,19 @@
         .then(response => response.json())
         .then(data => {
             if (data.status === 'ok') {
-                alert('Document ajouté et indexé avec succès !');
+                alert('Document ajouté et indexé avec succès dans ChromaDB !');
                 window.location.reload();
             } else {
                 alert('Erreur: ' + (data.error || 'Inconnue'));
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Ajouter et Indexer dans ChromaDB';
             }
         })
-        .catch(err => alert('Erreur réseau : ' + err));
+        .catch(err => {
+            alert('Erreur réseau : ' + err);
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Ajouter et Indexer dans ChromaDB';
+        });
     });
 
     // Trigger full indexing of unindexed documents

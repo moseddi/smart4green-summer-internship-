@@ -1,0 +1,125 @@
+%PDF-1.4
+1 0 obj
+<<
+  /Type /Catalog
+  /Pages 2 0 R
+>>
+endobj
+
+2 0 obj
+<<
+  /Type /Pages
+  /Kids [3 0 R]
+  /Count 1
+>>
+endobj
+
+3 0 obj
+<<
+  /Type /Page
+  /Parent 2 0 R
+  /Resources <<
+    /Font <<
+      /F1 <<
+        /Type /Font
+        /Subtype /Type1
+        /BaseFont /Helvetica-Bold
+      >>
+      /F2 <<
+        /Type /Font
+        /Subtype /Type1
+        /BaseFont /Helvetica
+      >>
+    >>
+  >>
+  /MediaBox [0 0 595 842]
+  /Contents 4 0 R
+>>
+endobj
+
+4 0 obj
+<< /Length 2050 >>
+stream
+BT
+/F1 18 Tf
+50 780 Td
+(REPUBLIQUE TUNISIENNE - COMMISSION DES PFE) Tj
+0 -26 Td
+/F1 14 Tf
+(GRILLE OFFICIELLE D EVALUATION DES MEMOIRES DE PFE) Tj
+0 -30 Td
+/F2 11 Tf
+(Document de reference academique pour l evaluation automatique et souveraine.) Tj
+0 -25 Td
+/F1 12 Tf
+(1. EXIGENCES DE STRUCTURE ET DE FORME) Tj
+0 -18 Td
+/F2 10 Tf
+(- Volume du document : Le rapport doit comporter un volume cible de 50 a 80 pages.) Tj
+0 -15 Td
+(- Chapitres obligatoires : 1. Contexte general et Organisme, 2. Besoins, 3. Conception, 4. Realisation.) Tj
+0 -15 Td
+(- Elements d introduction : Doit expliciter la problematique, les objectifs et la methodologie Scrum.) Tj
+0 -25 Td
+/F1 12 Tf
+(2. CONCEPTION ET MODELISATION TECHNIQUE (UML)) Tj
+0 -18 Td
+/F2 10 Tf
+(- Diagramme de cas d utilisation global obligatoire avec identification claire des acteurs.) Tj
+0 -15 Td
+(- Diagramme de classes obligatoire avec cardinalites, types d attributs et methodes metier.) Tj
+0 -15 Td
+(- Diagrammes dynamiques : Au moins un diagramme de sequence detaillant un flux critique.) Tj
+0 -15 Td
+(- Penalite : Toute absence de diagramme de conception entraine une deduction de 4 points.) Tj
+0 -25 Td
+/F1 12 Tf
+(3. QUALITE DE CONTENU ET REALISATION) Tj
+0 -18 Td
+/F2 10 Tf
+(- Justification rigoureuse des choix architecturaux (Django MVT, Conteneurisation, Base vectorielle).) Tj
+0 -15 Td
+(- Description detaillee de la stack technique et des echanges inter-modules via API REST.) Tj
+0 -15 Td
+(- Presentation claire des interfaces graphiques utilisateurs et des captures d ecran de tests.) Tj
+0 -25 Td
+/F1 12 Tf
+(4. REDACTION, ORTHOGRAPHE ET STYLE) Tj
+0 -18 Td
+/F2 10 Tf
+(- Respect strict des regles de grammaire et d orthographe en langue francaise.) Tj
+0 -15 Td
+(- Style scientifique, neutre et impersonnel (eviter l usage excessif de la premiere personne).) Tj
+0 -15 Td
+(- Bareme d orthographe : deduction progressive de 0.25 point par faute au-dela de 10 fautes.) Tj
+0 -25 Td
+/F1 12 Tf
+(5. BAREME DE NOTATION GLOBAL SUR 20 POINTS) Tj
+0 -18 Td
+/F2 10 Tf
+(- Structure globale et respect du plan academique : 4 points) Tj
+0 -15 Td
+(- Conception, modelisation UML et architecture logicielle : 6 points) Tj
+0 -15 Td
+(- Qualite de la realisation, deploiement et tests fonctionnels : 6 points) Tj
+0 -15 Td
+(- Qualite de la redaction, orthographe et clarte des explications : 4 points) Tj
+ET
+endstream
+endobj
+
+xref
+0 5
+0000000000 65535 f 
+0000000010 00000 n 
+0000000068 00000 n 
+0000000125 00000 n 
+0000000392 00000 n 
+trailer
+<<
+  /Size 5
+  /Root 1 0 R
+>>
+startxref
+2495
+%%EOF

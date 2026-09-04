@@ -1,3 +1,4 @@
+import pdfplumber
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
@@ -40,7 +41,7 @@ def index_documents(request):
 @require_POST
 def add_rag_document(request):
     """
-    Admin adds a new RAG reference document manually.
+    Admin adds a new RAG reference document manually or via PDF upload.
     """
     if request.user.role != 'admin':
         return JsonResponse({'error': 'Permission refusée'}, status=403)
@@ -48,9 +49,30 @@ def add_rag_document(request):
     title    = request.POST.get('title', '').strip()
     doc_type = request.POST.get('doc_type', '').strip()
     content  = request.POST.get('content', '').strip()
+    pdf_file = request.FILES.get('pdf_file')
+
+    # If a PDF file is uploaded, extract its text using pdfplumber
+    if pdf_file:
+        try:
+            with pdfplumber.open(pdf_file) as pdf:
+                pages_text = []
+                for page in pdf.pages:
+                    extracted = page.extract_text()
+                    if extracted:
+                        pages_text.append(extracted)
+                pdf_text = "\n\n".join(pages_text).strip()
+                if not content:
+                    content = pdf_text
+                else:
+                    content = content + "\n\n" + pdf_text
+        except Exception as e:
+            return JsonResponse({'error': f'Erreur lors de la lecture du PDF: {str(e)}'}, status=400)
+
+        if not title:
+            title = pdf_file.name.replace('.pdf', '').replace('_', ' ').capitalize()
 
     if not title or not doc_type or not content:
-        return JsonResponse({'error': 'Tous les champs sont requis'}, status=400)
+        return JsonResponse({'error': 'Veuillez saisir un titre, un type et soit du texte soit un fichier PDF valide.'}, status=400)
 
     doc = RAGDocument.objects.create(
         title=title,

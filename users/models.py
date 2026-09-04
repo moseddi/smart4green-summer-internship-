@@ -26,9 +26,22 @@ class User(AbstractBaseUser, PermissionsMixin):
         ('student', 'Student'),
     )
 
+    FIELDS_OF_STUDY = (
+        ('informatique', 'Informatique'),
+        ('genie_industriel', 'Génie Industriel / Électronique'),
+        ('mecanique', 'Mécanique'),
+        ('autre', 'Autre'),
+    )
+
     full_name = models.CharField(max_length=255)
     email = models.EmailField(unique=True)
     role = models.CharField(max_length=20, choices=ROLES)
+    field_of_study = models.CharField(
+        max_length=50,
+        choices=FIELDS_OF_STUDY,
+        default='informatique',
+        blank=True
+    )
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)

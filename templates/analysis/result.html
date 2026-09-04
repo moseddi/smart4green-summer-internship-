@@ -231,7 +231,11 @@
             <h1 style="font-size: 1.75rem;">Rapport d'Analyse IA</h1>
             <p style="color: var(--text-secondary); margin-top: 0.25rem;">{{ report.title }}</p>
         </div>
-        <a href="{{ url('dashboard_student') }}" class="btn btn-secondary">Retour au Tableau de bord</a>
+        {% if user.role == 'professor' or user.role == 'admin' %}
+        <a href="{{ url('dashboard_professor') }}" class="btn btn-secondary"><i class="fas fa-arrow-left me-1"></i>Retour au Portail Enseignant</a>
+        {% else %}
+        <a href="{{ url('dashboard_student') }}" class="btn btn-secondary"><i class="fas fa-arrow-left me-1"></i>Retour au Tableau de bord</a>
+        {% endif %}
     </div>
 
     {% if report.status == 'analyzing' %}
@@ -243,6 +247,36 @@
     <div class="status-banner status-analyzed">
         <span>✅ Analyse complétée avec succès le {{ report.analyzed_at.strftime('%d/%m/%Y à %H:%M') }}.</span>
     </div>
+
+
+    {% if analysis.score_delta is not none %}
+    <div style="background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: 12px; padding: 1rem 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span style="font-size: 1.5rem;">📈</span>
+            <div>
+                <strong style="color: var(--text-primary);">Analyse Comparative et Progressive</strong>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.1rem;">
+                    Score de la version précédente : <span style="color: var(--text-primary); font-weight: 600;">{{ analysis.previous_score }}/20</span>
+                </p>
+            </div>
+        </div>
+        <div>
+            {% if analysis.score_delta > 0 %}
+            <span style="background: rgba(16, 185, 129, 0.2); color: #10b981; padding: 0.4rem 0.8rem; border-radius: 20px; font-weight: 700; font-size: 1rem;">
+                +{{ analysis.score_delta }} pts 🚀
+            </span>
+            {% elif analysis.score_delta < 0 %}
+            <span style="background: rgba(239, 68, 68, 0.2); color: #ef4444; padding: 0.4rem 0.8rem; border-radius: 20px; font-weight: 700; font-size: 1rem;">
+                {{ analysis.score_delta }} pts
+            </span>
+            {% else %}
+            <span style="background: rgba(245, 158, 11, 0.2); color: #f59e0b; padding: 0.4rem 0.8rem; border-radius: 20px; font-weight: 700; font-size: 1rem;">
+                = Identique
+            </span>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
 
     <!-- Scores Summary -->
     <div class="grid-scores">
@@ -361,11 +395,27 @@
             {% endif %}
 
             <div class="panel">
-                <h3 class="panel-title">Orthographe</h3>
+                <h3 class="panel-title">Orthographe & Grammaire</h3>
                 <div style="margin-bottom: 1rem;">
                     <span class="badge-error">{{ analysis.spelling_error_count }} fautes d'orthographe détectées</span>
                 </div>
-                <p style="color: var(--text-secondary); font-size: 0.9rem;">Les fautes et suggestions détaillées se trouvent dans la section de rédaction à gauche.</p>
+                {% if analysis.spelling_details %}
+                <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem;">
+                    {% for item in analysis.spelling_details %}
+                    <div style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 8px; padding: 0.6rem 0.8rem; font-size: 0.85rem;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.2rem;">
+                            <span style="color: #ef4444; font-weight: 600; text-decoration: line-through;">{{ item.original or item.error }}</span>
+                            <span style="color: #10b981; font-weight: 700;">➜ {{ item.correction }}</span>
+                        </div>
+                        {% if item.explanation %}
+                        <p style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.2rem;">{{ item.explanation }}</p>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">{{ analysis.writing_feedback or "Aucune faute d'orthographe majeure détectée dans le document." }}</p>
+                {% endif %}
             </div>
 
             {% if analysis.recommendations %}

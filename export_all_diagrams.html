@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exportateur PNG Haute Définition — PFE Analyser</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b0f19; color: #f8fafc; padding: 40px 20px; text-align: center; }
+        .header { max-width: 900px; margin: 0 auto 30px; }
+        h1 { font-size: 28px; color: #60a5fa; margin-bottom: 10px; font-weight: 800; }
+        p { color: #94a3b8; font-size: 15px; margin-bottom: 25px; }
+        
+        .btn-all { background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 16px 36px; border-radius: 12px; font-weight: 800; font-size: 16px; cursor: pointer; transition: all 0.25s; box-shadow: 0 6px 20px rgba(16,185,129,0.4); display: inline-flex; align-items: center; gap: 10px; margin-bottom: 40px; }
+        .btn-all:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(16,185,129,0.6); }
+
+        .section-badge { display: inline-block; background: #1e293b; color: #38bdf8; border: 1px solid #334155; padding: 6px 18px; border-radius: 100px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin: 30px 0 15px; }
+
+        .card { background: #111827; border-radius: 16px; padding: 25px; margin: 0 auto 30px; max-width: 1080px; border: 1px solid #1f2937; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px; }
+        .card-title { font-size: 16px; font-weight: 700; color: #f3f4f6; }
+        
+        .btn-single { background: linear-gradient(135deg, #2563eb, #3b82f6); color: white; border: none; padding: 10px 22px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(37,99,235,0.3); }
+        .btn-single:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(37,99,235,0.5); }
+        
+        .preview { background: white; border-radius: 10px; padding: 15px; overflow-x: auto; box-shadow: inset 0 2px 6px rgba(0,0,0,0.1); }
+        svg { width: 100%; height: auto; display: block; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Centre de Téléchargement PNG HD (300 DPI)</h1>
+        <p>Téléchargez tous vos diagrammes officiels en 1 seul clic sous leurs vrais noms pour LaTeX :</p>
+        
+        <button class="btn-all" onclick="downloadAll()">
+            ⚡ TOUT TÉLÉCHARGER D'UN SEUL CLIC (6 FICHIERS PNG HD)
+        </button>
+    </div>
+
+    <!-- ==================== CHAPITRE 2 ==================== -->
+    <div class="section-badge">Chapitre 2 : Cas d'Utilisation UML</div>
+
+    <!-- 1. usecasediagrammerag.png -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">Figure 2.1 : usecasediagrammerag.png (Cas d'utilisation global)</div>
+            <button class="btn-single" onclick="exportPNG('svg-uc1', 'usecasediagrammerag.png', 2200, 1600)">📥 Télécharger PNG</button>
+        </div>
+        <div class="preview">
+            <svg id="svg-uc1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" width="100%" height="100%">
+  <defs>
+    <style>
+      .t1 { font-family: 'Segoe UI', sans-serif; font-size: 22px; font-weight: 800; fill: #0f172a; text-anchor: middle; }
+      .t2 { font-family: 'Segoe UI', sans-serif; font-size: 13px; fill: #64748b; text-anchor: middle; }
+      .st { font-family: 'Segoe UI', sans-serif; font-size: 15px; font-weight: 800; fill: #1e293b; text-anchor: middle; letter-spacing: 0.05em; }
+      .al { font-family: 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .as { font-family: 'Segoe UI', sans-serif; font-size: 10px; fill: #64748b; text-anchor: middle; }
+      .ut { font-family: 'Segoe UI', sans-serif; font-size: 11px; font-weight: 600; fill: #0f172a; text-anchor: middle; }
+      .rt { font-family: 'Segoe UI', sans-serif; font-size: 9.5px; font-weight: 700; fill: #475569; text-anchor: middle; }
+    </style>
+    <marker id="ar1" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#64748b" /></marker>
+  </defs>
+  <rect width="1100" height="800" fill="#ffffff" />
+  <text x="550" y="38" class="t1">Figure 2.1 : Diagramme des Cas d'Utilisation Global</text>
+  <text x="550" y="58" class="t2">Système PFE Analyser — Vue d'ensemble des interactions acteurs / système</text>
+  <rect x="230" y="85" width="640" height="680" rx="14" fill="#fafafa" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6" />
+  <rect x="370" y="93" width="360" height="30" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+  <text x="550" y="113" class="st">SYSTÈME PFE ANALYSER</text>
+  <g transform="translate(100, 360)">
+    <circle cx="0" cy="-35" r="16" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+    <line x1="0" y1="-19" x2="0" y2="20" stroke="#2563eb" stroke-width="2.5" />
+    <line x1="-24" y1="-5" x2="24" y2="-5" stroke="#2563eb" stroke-width="2.5" />
+    <line x1="0" y1="20" x2="-20" y2="60" stroke="#2563eb" stroke-width="2.5" />
+    <line x1="0" y1="20" x2="20" y2="60" stroke="#2563eb" stroke-width="2.5" />
+    <text x="0" y="85" class="al" fill="#1d4ed8">Étudiant</text>
+    <text x="0" y="100" class="as">(Acteur principal)</text>
+  </g>
+  <g transform="translate(100, 640)">
+    <circle cx="0" cy="-30" r="14" fill="#ffffff" stroke="#475569" stroke-width="2.2" />
+    <line x1="0" y1="-16" x2="0" y2="18" stroke="#475569" stroke-width="2.2" />
+    <line x1="-20" y1="-4" x2="20" y2="-4" stroke="#475569" stroke-width="2.2" />
+    <line x1="0" y1="18" x2="-18" y2="52" stroke="#475569" stroke-width="2.2" />
+    <line x1="0" y1="18" x2="18" y2="52" stroke="#475569" stroke-width="2.2" />
+    <text x="0" y="74" class="al" fill="#334155">Administrateur</text>
+    <text x="0" y="88" class="as">(Gestion &amp; RAG)</text>
+  </g>
+  <g transform="translate(990, 420)">
+    <rect x="-60" y="-45" width="120" height="90" rx="10" fill="#f8fafc" stroke="#7c3aed" stroke-width="2" />
+    <text x="0" y="-18" font-family="'Segoe UI', sans-serif" font-size="22px" text-anchor="middle">🤖</text>
+    <text x="0" y="10" class="al" fill="#6d28d9">&lt;&lt;Service&gt;&gt;</text>
+    <text x="0" y="27" class="al" fill="#6d28d9">Système IA</text>
+    <text x="0" y="40" class="as">(n8n, Ollama, ChromaDB)</text>
+  </g>
+  <g transform="translate(550, 160)"><ellipse cx="0" cy="0" rx="110" ry="24" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6" /><text x="0" y="4" class="ut">S'authentifier (Connexion / Inscription)</text></g>
+  <g transform="translate(420, 240)"><ellipse cx="0" cy="0" rx="115" ry="24" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6" /><text x="0" y="4" class="ut">Déposer un rapport PDF (PFE / Stage)</text></g>
+  <g transform="translate(730, 240)"><ellipse cx="0" cy="0" rx="115" ry="24" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" /><text x="0" y="-2" class="ut">Extraire texte &amp; métadonnées</text><text x="0" y="12" class="as">(via pdfplumber)</text></g>
+  <g transform="translate(420, 325)"><ellipse cx="0" cy="0" rx="120" ry="24" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6" /><text x="0" y="4" class="ut">Consulter / Supprimer ses rapports</text></g>
+  <g transform="translate(550, 415)"><ellipse cx="0" cy="0" rx="130" ry="26" fill="#fdf4ff" stroke="#a855f7" stroke-width="1.8" /><text x="0" y="4" class="ut" font-weight="bold" fill="#7e22ce">Déclencher l'évaluation par IA</text></g>
+  <g transform="translate(750, 485)"><ellipse cx="0" cy="0" rx="115" ry="24" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" /><text x="0" y="-2" class="ut">Exécuter pipeline 5 tâches</text><text x="0" y="12" class="as">(Ollama Mistral 7B &amp; ChromaDB)</text></g>
+  <g transform="translate(380, 500)"><ellipse cx="0" cy="0" rx="125" ry="24" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6" /><text x="0" y="4" class="ut">Consulter scores &amp; recommandations</text></g>
+  <g transform="translate(430, 580)"><ellipse cx="0" cy="0" rx="115" ry="22" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" /><text x="0" y="4" class="ut">Calculer delta de progression</text></g>
+  <g transform="translate(720, 580)"><ellipse cx="0" cy="0" rx="110" ry="22" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" /><text x="0" y="4" class="ut">Signer bloc d'audit SHA-256</text></g>
+  <g transform="translate(550, 660)"><ellipse cx="0" cy="0" rx="130" ry="24" fill="#f8fafc" stroke="#64748b" stroke-width="1.6" /><text x="0" y="4" class="ut">Gérer &amp; indexer règles académiques RAG</text></g>
+  <g transform="translate(550, 725)"><ellipse cx="0" cy="0" rx="115" ry="22" fill="#f8fafc" stroke="#64748b" stroke-width="1.6" /><text x="0" y="4" class="ut">Superviser comptes utilisateurs</text></g>
+  <line x1="120" y1="360" x2="445" y2="165" stroke="#2563eb" stroke-width="1.5" />
+  <line x1="120" y1="365" x2="310" y2="245" stroke="#2563eb" stroke-width="1.5" />
+  <line x1="120" y1="375" x2="300" y2="325" stroke="#2563eb" stroke-width="1.5" />
+  <line x1="120" y1="385" x2="425" y2="415" stroke="#2563eb" stroke-width="1.8" />
+  <line x1="120" y1="400" x2="260" y2="495" stroke="#2563eb" stroke-width="1.5" />
+  <line x1="120" y1="650" x2="445" y2="165" stroke="#475569" stroke-width="1.4" />
+  <line x1="120" y1="655" x2="425" y2="660" stroke="#475569" stroke-width="1.5" />
+  <line x1="120" y1="665" x2="440" y2="720" stroke="#475569" stroke-width="1.5" />
+  <line x1="930" y1="420" x2="680" y2="415" stroke="#7c3aed" stroke-width="1.8" />
+  <line x1="930" y1="435" x2="865" y2="485" stroke="#7c3aed" stroke-width="1.5" />
+  <line x1="535" y1="240" x2="615" y2="240" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ar1)" /><text x="575" y="233" class="rt">&lt;&lt;include&gt;&gt;</text>
+  <line x1="550" y1="389" x2="550" y2="184" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ar1)" /><text x="585" y="290" class="rt">&lt;&lt;include&gt;&gt;</text>
+  <line x1="640" y1="438" x2="695" y2="465" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ar1)" /><text x="685" y="445" class="rt">&lt;&lt;include&gt;&gt;</text>
+  <line x1="595" y1="440" x2="685" y2="560" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ar1)" /><text x="655" y="525" class="rt">&lt;&lt;include&gt;&gt;</text>
+  <line x1="410" y1="558" x2="395" y2="524" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ar1)" /><text x="445" y="542" class="rt">&lt;&lt;extend&gt;&gt;</text>
+</svg>
+        </div>
+    </div>
+
+    <!-- 2. usecasestudentreport.png -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">Figure 2.2 : usecasestudentreport.png (Gestion des rapports)</div>
+            <button class="btn-single" onclick="exportPNG('svg-uc2', 'usecasestudentreport.png', 2000, 1360)">📥 Télécharger PNG</button>
+        </div>
+        <div class="preview">
+            <svg id="svg-uc2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="100%" height="100%">
+  <defs>
+    <style>
+      .t1 { font-family: 'Segoe UI', sans-serif; font-size: 22px; font-weight: 800; fill: #0f172a; text-anchor: middle; }
+      .t2 { font-family: 'Segoe UI', sans-serif; font-size: 13px; fill: #64748b; text-anchor: middle; }
+      .st { font-family: 'Segoe UI', sans-serif; font-size: 14.5px; font-weight: 800; fill: #1e293b; text-anchor: middle; letter-spacing: 0.05em; }
+      .al { font-family: 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .as { font-family: 'Segoe UI', sans-serif; font-size: 10px; fill: #64748b; text-anchor: middle; }
+      .ut { font-family: 'Segoe UI', sans-serif; font-size: 11px; font-weight: 600; fill: #0f172a; text-anchor: middle; }
+      .rt { font-family: 'Segoe UI', sans-serif; font-size: 9.5px; font-weight: 700; fill: #475569; text-anchor: middle; }
+    </style>
+    <marker id="ar2" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#64748b" /></marker>
+  </defs>
+  <rect width="1000" height="680" fill="#ffffff" />
+  <text x="500" y="38" class="t1">Figure 2.2 : Diagramme de Cas d'Utilisation — Gestion des Rapports</text>
+  <text x="500" y="58" class="t2">Détail des fonctionnalités d'ingestion, de parsing et du cycle de vie des documents</text>
+  <rect x="220" y="85" width="560" height="565" rx="14" fill="#fafafa" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6" />
+  <rect x="330" y="93" width="340" height="30" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+  <text x="500" y="113" class="st">MODULE GESTION DES RAPPORTS</text>
+  <g transform="translate(100, 320)">
+    <circle cx="0" cy="-35" r="16" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+    <line x1="0" y1="-19" x2="0" y2="20" stroke="#2563eb" stroke-width="2.5" />
+    <line x1="-24" y1="-5" x2="24" y2="-5" stroke="#2563eb" stroke-width="2.5" />
+    <line x1="0" y1="20" x2="-20" y2="60" stroke="#2563eb" stroke-width="2.5" />
+    <line x1="0" y1="20" x2="20" y2="60" stroke="#2563eb" stroke-width="2.5" />
+    <text x="0" y="85" class="al" fill="#1d4ed8">Étudiant</text>
+    <text x="0" y="100" class="as">(Auteur du rapport)</text>
+  </g>
+  <g transform="translate(890, 320)">
+    <rect x="-55" y="-40" width="110" height="80" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" />
+    <text x="0" y="-15" font-family="'Segoe UI', sans-serif" font-size="20px" text-anchor="middle">💾</text>
+    <text x="0" y="10" class="al" fill="#334155">&lt;&lt;Système&gt;&gt;</text>
+    <text x="0" y="27" class="al" fill="#334155">Stockage Disque</text>
+    <text x="0" y="40" class="as">(Media &amp; PostgreSQL)</text>
+  </g>
+  <g transform="translate(380, 195)"><ellipse cx="0" cy="0" rx="125" ry="25" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" /><text x="0" y="4" class="ut" font-weight="bold" fill="#1d4ed8">Téléverser un rapport PDF</text></g>
+  <g transform="translate(640, 150)"><ellipse cx="0" cy="0" rx="110" ry="22" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" /><text x="0" y="-1" class="ut">Valider format &amp; taille</text><text x="0" y="12" class="as">(Extension .pdf, &lt; 50 Mo)</text></g>
+  <g transform="translate(640, 210)"><ellipse cx="0" cy="0" rx="110" ry="22" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" /><text x="0" y="-1" class="ut">Qualifier type &amp; domaine</text><text x="0" y="12" class="as">(PFE / Stage, Spécialité)</text></g>
+  <g transform="translate(640, 275)"><ellipse cx="0" cy="0" rx="110" ry="22" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" /><text x="0" y="-1" class="ut">Extraire texte et pages</text><text x="0" y="12" class="as">(Module pdfplumber)</text></g>
+  <g transform="translate(380, 360)"><ellipse cx="0" cy="0" rx="120" ry="25" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" /><text x="0" y="4" class="ut">Consulter la liste de ses rapports</text></g>
+  <g transform="translate(640, 360)"><ellipse cx="0" cy="0" rx="110" ry="22" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" /><text x="0" y="4" class="ut">Filtrer par statut &amp; domaine</text></g>
+  <g transform="translate(380, 455)"><ellipse cx="0" cy="0" rx="120" ry="25" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" /><text x="0" y="4" class="ut">Télécharger le document PDF original</text></g>
+  <g transform="translate(380, 560)"><ellipse cx="0" cy="0" rx="125" ry="25" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8" /><text x="0" y="4" class="ut" font-weight="bold" fill="#b91c1c">Supprimer un rapport</text></g>
+  <g transform="translate(640, 560)"><ellipse cx="0" cy="0" rx="110" ry="22" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" /><text x="0" y="-1" class="ut">Purger fichier &amp; analyses</text><text x="0" y="12" class="as">(Suppression physique + DB)</text></g>
+  <line x1="120" y1="310" x2="260" y2="200" stroke="#2563eb" stroke-width="1.6" />
+  <line x1="120" y1="325" x2="260" y2="360" stroke="#2563eb" stroke-width="1.6" />
+  <line x1="120" y1="340" x2="265" y2="450" stroke="#2563eb" stroke-width="1.6" />
+  <line x1="120" y1="355" x2="260" y2="555" stroke="#2563eb" stroke-width="1.6" />
+  <line x1="835" y1="315" x2="750" y2="275" stroke="#64748b" stroke-width="1.4" />
+  <line x1="835" y1="330" x2="750" y2="560" stroke="#64748b" stroke-width="1.4" />
+  <line x1="480" y1="180" x2="540" y2="158" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ar2)" /><text x="500" y="160" class="rt">&lt;&lt;include&gt;&gt;</text>
+  <line x1="505" y1="198" x2="530" y2="204" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ar2)" /><text x="515" y="193" class="rt">&lt;&lt;include&gt;&gt;</text>
+  <line x1="485" y1="212" x2="545" y2="255" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ar2)" /><text x="500" y="245" class="rt">&lt;&lt;include&gt;&gt;</text>
+  <line x1="530" y1="360" x2="500" y2="360" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ar2)" /><text x="515" y="352" class="rt">&lt;&lt;extend&gt;&gt;</text>
+  <line x1="505" y1="560" x2="530" y2="560" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ar2)" /><text x="515" y="552" class="rt">&lt;&lt;include&gt;&gt;</text>
+</svg>
+        </div>
+    </div>
+
+    <!-- 3. usecaseai.png -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">Figure 2.3 : usecaseai.png (Analyse intelligente et RAG)</div>
+            <button class="btn-single" onclick="exportPNG('svg-uc3', 'usecaseai.png', 2300, 1560)">📥 Télécharger PNG</button>
+        </div>
+        <div class="preview">
+            <svg id="svg-uc3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 780" width="100%" height="100%">
+  <defs>
+    <style>
+      .t1 { font-family: 'Segoe UI', sans-serif; font-size: 22px; font-weight: 800; fill: #0f172a; text-anchor: middle; }
+      .t2 { font-family: 'Segoe UI', sans-serif; font-size: 13px; fill: #64748b; text-anchor: middle; }
+      .st { font-family: 'Segoe UI', sans-serif; font-size: 14.5px; font-weight: 800; fill: #1e293b; text-anchor: middle; letter-spacing: 0.05em; }
+      .al { font-family: 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .as { font-family: 'Segoe UI', sans-serif; font-size: 10px; fill: #64748b; text-anchor: middle; }
+      .ut { font-family: 'Segoe UI', sans-serif; font-size: 11px; font-weight: 600; fill: #0f172a; text-anchor: middle; }
+      .rt { font-family: 'Segoe UI', sans-serif; font-size: 9.5px; font-weight: 700; fill: #475569; text-anchor: middle; }
+    </style>
+    <marker id="ar3" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#64748b" /></marker>
+  </defs>
+  <rect width="1150" height="780" fill="#ffffff" />
+  <text x="575" y="38" class="t1">Figure 2.3 : Diagramme de Cas d'Utilisation — Analyse Intelligente</text>
+  <text x="575" y="58" class="t2">Détail du déclenchement, de l'orchestration RAG et de l'évaluation multi-tâches par LLM</text>
+  <rect x="230" y="85" width="680" height="660" rx="14" fill="#fafafa" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6" />
+  <rect x="360" y="93" width="420" height="30" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+  <text x="570" y="113" class="st">MODULE D'ANALYSE IA &amp; ORCHESTRATION RAG</text>
+  <g transform="translate(100, 380)">
+    <circle cx="0" cy="-35" r="16" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+    <line x1="0" y1="-19" x2="0" y2="20" stroke="#2563eb" stroke-width="2.5" />
+    <line x1="-24" y1="-5" x2="24" y2="-5" stroke="#2563eb" stroke-width="2.5" />
+    <line x1="0" y1="20" x2="-20" y2="60" stroke="#2563eb" stroke-width="2.5" />
+    <line x1="0" y1="20" x2="20" y2="60" stroke="#2563eb" stroke-width="2.5" />
+    <text x="0" y="85" class="al" fill="#1d4ed8">Étudiant</text>
+    <text x="0" y="100" class="as">(Déclencheur)</text>
+  </g>
+  <g transform="translate(1030, 220)">
+    <rect x="-60" y="-35" width="120" height="70" rx="8" fill="#f8fafc" stroke="#9333ea" stroke-width="1.8" />
+    <text x="0" y="-12" font-family="'Segoe UI', sans-serif" font-size="18px" text-anchor="middle">⚡</text>
+    <text x="0" y="8" class="al" fill="#7e22ce">&lt;&lt;Service&gt;&gt;</text>
+    <text x="0" y="24" class="al" fill="#7e22ce">Orchestrateur n8n</text>
+  </g>
+  <g transform="translate(1030, 410)">
+    <rect x="-60" y="-35" width="120" height="70" rx="8" fill="#f8fafc" stroke="#ea580c" stroke-width="1.8" />
+    <text x="0" y="-12" font-family="'Segoe UI', sans-serif" font-size="18px" text-anchor="middle">🔍</text>
+    <text x="0" y="8" class="al" fill="#c2410c">&lt;&lt;Service&gt;&gt;</text>
+    <text x="0" y="24" class="al" fill="#c2410c">ChromaDB RAG</text>
+  </g>
+  <g transform="translate(1030, 600)">
+    <rect x="-60" y="-35" width="120" height="70" rx="8" fill="#f8fafc" stroke="#d97706" stroke-width="1.8" />
+    <text x="0" y="-12" font-family="'Segoe UI', sans-serif" font-size="18px" text-anchor="middle">🦙</text>
+    <text x="0" y="8" class="al" fill="#b45309">&lt;&lt;Service&gt;&gt;</text>
+    <text x="0" y="24" class="al" fill="#b45309">Ollama Mistral 7B</text>
+  </g>
+  <g transform="translate(410, 195)"><ellipse cx="0" cy="0" rx="130" ry="26" fill="#fdf4ff" stroke="#a855f7" stroke-width="1.8" /><text x="0" y="4" class="ut" font-weight="bold" fill="#7e22ce">Déclencher l'analyse du rapport</text></g>
+  <g transform="translate(720, 160)"><ellipse cx="0" cy="0" rx="120" ry="22" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" /><text x="0" y="-1" class="ut">Sélectionner domaine d'étude</text><text x="0" y="12" class="as">(Génie Logiciel, Réseaux, IA...)</text></g>
+  <g transform="translate(720, 225)"><ellipse cx="0" cy="0" rx="120" ry="22" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" /><text x="0" y="-1" class="ut">Émettre webhook HTTP POST</text><text x="0" y="12" class="as">(Payload vers n8n :5678)</text></g>
+  <g transform="translate(570, 310)"><ellipse cx="0" cy="0" rx="135" ry="25" fill="#fff7ed" stroke="#f97316" stroke-width="1.6" /><text x="0" y="-1" class="ut" font-weight="bold" fill="#c2410c">Interroger la base vectorielle RAG</text><text x="0" y="13" class="as">(Similarité cosinus &amp; grilles de notation)</text></g>
+  <g transform="translate(570, 420)"><ellipse cx="0" cy="0" rx="140" ry="26" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" /><text x="0" y="-1" class="ut" font-weight="bold" fill="#b45309">Exécuter pipeline 5 tâches IA</text><text x="0" y="13" class="as">(Structure, Conception, Contenu, Orthographe, Rec.)</text></g>
+  <g transform="translate(410, 525)"><ellipse cx="0" cy="0" rx="125" ry="24" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6" /><text x="0" y="-1" class="ut">Suivre l'avancement en temps réel</text><text x="0" y="12" class="as">(Polling AJAX /analysis/status/)</text></g>
+  <g transform="translate(410, 640)"><ellipse cx="0" cy="0" rx="130" ry="26" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" /><text x="0" y="4" class="ut" font-weight="bold" fill="#1d4ed8">Consulter le rapport d'analyse</text></g>
+  <g transform="translate(720, 600)"><ellipse cx="0" cy="0" rx="120" ry="22" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" /><text x="0" y="-1" class="ut">Afficher badge score_delta</text><text x="0" y="12" class="as">(Comparaison version précédente)</text></g>
+  <g transform="translate(720, 675)"><ellipse cx="0" cy="0" rx="120" ry="22" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" /><text x="0" y="-1" class="ut">Vérifier l'audit SHA-256</text><text x="0" y="12" class="as">(Chaîne de blocs infalsifiable)</text></g>
+  <line x1="120" y1="365" x2="285" y2="205" stroke="#2563eb" stroke-width="1.6" />
+  <line x1="120" y1="380" x2="285" y2="525" stroke="#2563eb" stroke-width="1.6" />
+  <line x1="120" y1="395" x2="285" y2="635" stroke="#2563eb" stroke-width="1.6" />
+  <line x1="970" y1="220" x2="840" y2="225" stroke="#9333ea" stroke-width="1.6" />
+  <line x1="970" y1="235" x2="705" y2="310" stroke="#9333ea" stroke-width="1.6" />
+  <line x1="970" y1="410" x2="705" y2="315" stroke="#ea580c" stroke-width="1.6" />
+  <line x1="970" y1="600" x2="710" y2="425" stroke="#d97706" stroke-width="1.6" />
+  <line x1="970" y1="250" x2="710" y2="415" stroke="#9333ea" stroke-width="1.6" />
+  <line x1="535" y1="180" x2="605" y2="168" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ar3)" /><text x="565" y="167" class="rt">&lt;&lt;include&gt;&gt;</text>
+  <line x1="538" y1="208" x2="602" y2="218" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ar3)" /><text x="565" y="222" class="rt">&lt;&lt;include&gt;&gt;</text>
+  <line x1="605" y1="612" x2="538" y2="628" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ar3)" /><text x="575" y="614" class="rt">&lt;&lt;extend&gt;&gt;</text>
+  <line x1="538" y1="655" x2="605" y2="668" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ar3)" /><text x="575" y="672" class="rt">&lt;&lt;include&gt;&gt;</text>
+</svg>
+        </div>
+    </div>
+
+    <!-- ==================== CHAPITRE 3 ==================== -->
+    <div class="section-badge">Chapitre 3 : Architecture IA &amp; Pipeline</div>
+
+    <!-- 4. llm_inference_local.png -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">Figure 3.5 : llm_inference_local.png (Inférence Locale Mistral 7B via Ollama)</div>
+            <button class="btn-single" onclick="exportPNG('svg-llm', 'llm_inference_local.png', 2100, 1100)">📥 Télécharger PNG</button>
+        </div>
+        <div class="preview">
+            <svg id="svg-llm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 550" width="100%" height="100%">
+  <defs>
+    <style>
+      .t1 { font-family: 'Segoe UI', sans-serif; font-size: 22px; font-weight: 800; fill: #0f172a; text-anchor: middle; }
+      .t2 { font-family: 'Segoe UI', sans-serif; font-size: 13px; fill: #64748b; text-anchor: middle; }
+      .bt { font-family: 'Segoe UI', sans-serif; font-size: 14.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .bs { font-family: 'Segoe UI', sans-serif; font-size: 10px; font-weight: 600; fill: #64748b; text-anchor: middle; }
+      .bx { font-family: 'Segoe UI', sans-serif; font-size: 10.5px; fill: #334155; line-height: 1.5; }
+      .ft { font-family: 'Segoe UI', sans-serif; font-size: 9.5px; font-weight: 700; fill: #475569; text-anchor: middle; }
+    </style>
+    <marker id="ar-llm" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#475569" /></marker>
+  </defs>
+  <rect width="1050" height="550" fill="#ffffff" />
+  <text x="525" y="38" class="t1">Figure 3.5 : Principe de Fonctionnement du LLM en Inférence Locale</text>
+  <text x="525" y="58" class="t2">Exécution souveraine et hors-ligne du modèle Mistral 7B orchestrée via Ollama sur port :11434</text>
+  <rect x="30" y="85" width="990" height="430" rx="14" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4" />
+  <rect x="50" y="93" width="310" height="26" rx="5" fill="#f1f5f9" />
+  <text x="205" y="110" font-family="'Segoe UI', sans-serif" font-size="11px" font-weight="bold" fill="#334155" text-anchor="middle">ENVIRONNEMENT LOCAL (SERVEUR SOUVERAIN)</text>
+  <rect x="60" y="145" width="250" height="330" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" />
+  <rect x="60" y="145" width="250" height="38" rx="12" fill="#dbeafe" />
+  <text x="185" y="169" class="bt" fill="#1d4ed8">1. Prompt Structuré</text>
+  <text x="80" y="205" class="bx" font-weight="bold">Composantes injectées :</text>
+  <text x="80" y="230" class="bx">• <tspan font-weight="bold">System Prompt</tspan> : Rôle d'expert jury</text>
+  <text x="80" y="250" class="bx">• <tspan font-weight="bold">Règles RAG</tspan> : Critères officiels école</text>
+  <text x="80" y="270" class="bx">• <tspan font-weight="bold">Texte extrait</tspan> : Chapitres du PDF</text>
+  <text x="80" y="290" class="bx">• <tspan font-weight="bold">Format imposé</tspan> : JSON strict</text>
+  <rect x="80" y="325" width="210" height="125" rx="6" fill="#ffffff" stroke="#bfdbfe" />
+  <text x="90" y="348" font-family="monospace" font-size="9px" fill="#1e40af">{"task": "uml_analysis",</text>
+  <text x="90" y="366" font-family="monospace" font-size="9px" fill="#1e40af"> "rules": "Diagramme classes...",</text>
+  <text x="90" y="384" font-family="monospace" font-size="9px" fill="#1e40af"> "report_text": "Chapitre 3...",</text>
+  <text x="90" y="402" font-family="monospace" font-size="9px" fill="#1e40af"> "format": "JSON_SCHEMA"}</text>
+  <line x1="310" y1="310" x2="385" y2="310" stroke="#475569" stroke-width="2" marker-end="url(#ar-llm)" />
+  <text x="348" y="300" class="ft">HTTP POST</text><text x="348" y="325" class="ft">:11434/api</text>
+  <rect x="390" y="130" width="270" height="360" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <rect x="390" y="130" width="270" height="42" rx="14" fill="#fde68a" />
+  <text x="525" y="157" class="bt" fill="#b45309">2. Moteur Ollama + Mistral 7B</text>
+  <circle cx="525" cy="225" r="38" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+  <text x="525" y="228" font-family="'Segoe UI', sans-serif" font-size="28px" text-anchor="middle">🦙</text>
+  <text x="525" y="280" font-family="'Segoe UI', sans-serif" font-size="12px" font-weight="bold" fill="#78350f" text-anchor="middle">Mistral-7B-Instruct-v0.2</text>
+  <text x="525" y="296" class="bs">Quantification Q4_K_M (4-bit)</text>
+  <rect x="410" y="320" width="230" height="150" rx="8" fill="#ffffff" stroke="#fcd34d" />
+  <text x="425" y="342" class="bx" font-weight="bold">Caractéristiques du modèle :</text>
+  <text x="425" y="364" class="bx">• 7,3 milliards de paramètres</text>
+  <text x="425" y="384" class="bx">• Fenêtre de contexte : 32k tokens</text>
+  <text x="425" y="404" class="bx">• Conso VRAM / RAM : ~4.5 Go</text>
+  <text x="425" y="424" class="bx">• Temps d'inférence : ~1.8s / tâche</text>
+  <text x="425" y="444" class="bx">• Zéro dépendance Internet / Cloud</text>
+  <line x1="660" y1="310" x2="735" y2="310" stroke="#475569" stroke-width="2" marker-end="url(#ar-llm)" />
+  <text x="698" y="300" class="ft">Réponse</text><text x="698" y="325" class="ft">JSON brut</text>
+  <rect x="740" y="145" width="250" height="330" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8" />
+  <rect x="740" y="145" width="250" height="38" rx="12" fill="#dcfce7" />
+  <text x="865" y="169" class="bt" fill="#15803d">3. Sortie Validée</text>
+  <text x="760" y="205" class="bx" font-weight="bold">Résultat exploitable par Django :</text>
+  <text x="760" y="230" class="bx">• <tspan font-weight="bold">Note attribuée</tspan> : sur 20 points</text>
+  <text x="760" y="250" class="bx">• <tspan font-weight="bold">Sections manquantes</tspan> : Détectées</text>
+  <text x="760" y="270" class="bx">• <tspan font-weight="bold">Fautes identifiées</tspan> : Mots et fixes</text>
+  <text x="760" y="290" class="bx">• <tspan font-weight="bold">Conseils concrets</tspan> : Recommandations</text>
+  <rect x="760" y="325" width="210" height="125" rx="6" fill="#ffffff" stroke="#bbf7d0" />
+  <text x="770" y="348" font-family="monospace" font-size="9px" fill="#166534">{"score": 15.5,</text>
+  <text x="770" y="366" font-family="monospace" font-size="9px" fill="#166534"> "missing": ["diag_classes"],</text>
+  <text x="770" y="384" font-family="monospace" font-size="9px" fill="#166534"> "spelling_errors": 2,</text>
+  <text x="770" y="402" font-family="monospace" font-size="9px" fill="#166534"> "status": "SUCCESS"}</text>
+</svg>
+        </div>
+    </div>
+
+    <!-- 5. rag_mechanism_chromadb.png -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">Figure 3.6 : rag_mechanism_chromadb.png (Mécanisme RAG avec ChromaDB)</div>
+            <button class="btn-single" onclick="exportPNG('svg-rag', 'rag_mechanism_chromadb.png', 2200, 1240)">📥 Télécharger PNG</button>
+        </div>
+        <div class="preview">
+            <svg id="svg-rag" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="100%" height="100%">
+  <defs>
+    <style>
+      .t1 { font-family: 'Segoe UI', sans-serif; font-size: 22px; font-weight: 800; fill: #0f172a; text-anchor: middle; }
+      .t2 { font-family: 'Segoe UI', sans-serif; font-size: 13px; fill: #64748b; text-anchor: middle; }
+      .pt { font-family: 'Segoe UI', sans-serif; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+      .bt { font-family: 'Segoe UI', sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .bx { font-family: 'Segoe UI', sans-serif; font-size: 10px; fill: #334155; line-height: 1.4; }
+      .ft { font-family: 'Segoe UI', sans-serif; font-size: 9px; font-weight: 700; fill: #475569; text-anchor: middle; }
+    </style>
+    <marker id="ar-rag" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#475569" /></marker>
+    <marker id="ar-grn" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#16a34a" /></marker>
+  </defs>
+  <rect width="1100" height="620" fill="#ffffff" />
+  <text x="550" y="38" class="t1">Figure 3.6 : Architecture et Fonctionnement du Mécanisme RAG avec ChromaDB</text>
+  <text x="550" y="58" class="t2">Indexation vectorielle des grilles officielles et injection contextuelle pour l'évaluation IA</text>
+  <rect x="30" y="85" width="1040" height="235" rx="14" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="50" y="93" width="280" height="24" rx="5" fill="#eff6ff" />
+  <text x="190" y="109" class="pt" fill="#1d4ed8">Phase 1 : Ingestion &amp; Indexation Hors-Ligne</text>
+  <rect x="50" y="130" width="190" height="165" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6" />
+  <text x="145" y="155" class="bt" fill="#1d4ed8">1. Documents Grilles</text>
+  <text x="65" y="185" class="bx">• Grilles officielles école</text>
+  <text x="65" y="205" class="bx">• Barème de notation PFE</text>
+  <text x="65" y="225" class="bx">• Exigences UML &amp; Plan</text>
+  <text x="65" y="250" class="bx" font-weight="bold" fill="#2563eb">Format : PDF ou texte</text>
+  <line x1="240" y1="210" x2="300" y2="210" stroke="#475569" stroke-width="1.8" marker-end="url(#ar-rag)" /><text x="270" y="202" class="ft">Upload</text>
+  <rect x="305" y="130" width="190" height="165" rx="10" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.6" />
+  <text x="400" y="155" class="bt" fill="#6d28d9">2. Découpage (Chunks)</text>
+  <text x="320" y="185" class="bx">• Extraction via pdfplumber</text>
+  <text x="320" y="205" class="bx">• Découpage en fragments</text>
+  <text x="320" y="225" class="bx">• Taille chunk : 500 tokens</text>
+  <text x="320" y="245" class="bx">• Chevauchement : 50 tokens</text>
+  <line x1="495" y1="210" x2="555" y2="210" stroke="#475569" stroke-width="1.8" marker-end="url(#ar-rag)" /><text x="525" y="202" class="ft">Fragments</text>
+  <rect x="560" y="130" width="190" height="165" rx="10" fill="#ffffff" stroke="#06b6d4" stroke-width="1.6" />
+  <text x="655" y="155" class="bt" fill="#0e7490">3. Modèle d'Embedding</text>
+  <text x="575" y="185" class="bx">• <tspan font-weight="bold">all-MiniLM-L6-v2</tspan></text>
+  <text x="575" y="205" class="bx">• Vecteur : 384 dimensions</text>
+  <text x="575" y="225" class="bx">• Représentation sémantique</text>
+  <text x="575" y="245" class="bx" font-weight="bold" fill="#0e7490">Texte &rarr; Vecteur flottant</text>
+  <line x1="750" y1="210" x2="810" y2="210" stroke="#475569" stroke-width="1.8" marker-end="url(#ar-rag)" /><text x="780" y="202" class="ft">Vecteurs</text>
+  <rect x="815" y="125" width="230" height="175" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2" />
+  <text x="930" y="150" class="bt" fill="#c2410c">4. ChromaDB (Vector DB)</text>
+  <text x="835" y="180" class="bx">• Collection : <tspan font-weight="bold">pfe_academic_rules</tspan></text>
+  <text x="835" y="200" class="bx">• Stockage persistant SQLite vectoriel</text>
+  <text x="835" y="220" class="bx">• Index HNSW (recherche ultra-rapide)</text>
+  <text x="835" y="240" class="bx">• Prêt pour les requêtes &lt; 15 ms</text>
+  <rect x="30" y="340" width="1040" height="255" rx="14" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="50" y="348" width="310" height="24" rx="5" fill="#f0fdf4" />
+  <text x="205" y="364" class="pt" fill="#15803d">Phase 2 : Récupération &amp; Évaluation en Temps Réel</text>
+  <rect x="50" y="390" width="200" height="185" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" />
+  <text x="150" y="415" class="bt" fill="#1d4ed8">Rapport Étudiant</text>
+  <text x="65" y="445" class="bx">• Dépôt du PDF par l'étudiant</text>
+  <text x="65" y="465" class="bx">• Requête de recherche sémantique :</text>
+  <rect x="65" y="478" width="170" height="50" rx="4" fill="#eff6ff" />
+  <text x="75" y="496" font-family="monospace" font-size="8.5px" fill="#1e40af">q="exigences conception"</text>
+  <text x="75" y="514" font-family="monospace" font-size="8.5px" fill="#1e40af">domaine="Génie Logiciel"</text>
+  <path d="M 250 450 L 880 450 L 880 305" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ar-rag)" />
+  <text x="560" y="440" class="ft" fill="#c2410c">Similarité Cosinus (Top-K règles les plus pertinentes)</text>
+  <path d="M 940 305 L 940 405 L 675 405" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#ar-grn)" />
+  <text x="820" y="395" class="ft" fill="#15803d">Injection Règles dans Contexte</text>
+  <rect x="420" y="390" width="250" height="185" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.8" />
+  <text x="545" y="415" class="bt" fill="#15803d">Prompt Augmenté (RAG)</text>
+  <text x="435" y="445" class="bx">• [Contexte Officiel] = Règles ChromaDB</text>
+  <text x="435" y="465" class="bx">• [Rapport Étudiant] = Chapitre extrait</text>
+  <text x="435" y="485" class="bx">• [Instruction] = Compare et note selon la grille</text>
+  <rect x="435" y="505" width="220" height="50" rx="4" fill="#f0fdf4" />
+  <text x="445" y="522" font-family="sans-serif" font-size="8.5px" font-weight="bold" fill="#166534">&check; Zéro hallucination de l'IA</text>
+  <text x="445" y="538" font-family="sans-serif" font-size="8.5px" font-weight="bold" fill="#166534">&check; Respect strict du barème école</text>
+  <line x1="420" y1="482" x2="360" y2="482" stroke="#475569" stroke-width="2" marker-end="url(#ar-rag)" />
+  <rect x="270" y="390" width="85" height="185" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+  <text x="312" y="440" font-family="'Segoe UI', sans-serif" font-size="20px" text-anchor="middle">🦙</text>
+  <text x="312" y="475" font-family="'Segoe UI', sans-serif" font-size="10px" font-weight="bold" fill="#92400e" text-anchor="middle">Mistral</text>
+  <text x="312" y="490" font-family="'Segoe UI', sans-serif" font-size="10px" font-weight="bold" fill="#92400e" text-anchor="middle">7B</text>
+  <text x="312" y="525" font-family="'Segoe UI', sans-serif" font-size="9px" fill="#b45309" text-anchor="middle">Inférence</text>
+</svg>
+        </div>
+    </div>
+
+    <!-- 6. sequence_diagram_pipeline.png -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">Figure 3.7 : sequence_diagram_pipeline.png (Diagramme de Séquence du Pipeline)</div>
+            <button class="btn-single" onclick="exportPNG('svg-seq', 'sequence_diagram_pipeline.png', 2200, 1640)">📥 Télécharger PNG</button>
+        </div>
+        <div class="preview">
+            <svg id="svg-seq" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 820" width="100%" height="100%">
+  <defs>
+    <style>
+      .t1 { font-family: 'Segoe UI', sans-serif; font-size: 22px; font-weight: 800; fill: #0f172a; text-anchor: middle; }
+      .t2 { font-family: 'Segoe UI', sans-serif; font-size: 13px; fill: #64748b; text-anchor: middle; }
+      .lt { font-family: 'Segoe UI', sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .ls { font-family: 'Segoe UI', sans-serif; font-size: 9.5px; fill: #64748b; text-anchor: middle; }
+      .mt { font-family: 'Segoe UI', sans-serif; font-size: 10px; font-weight: 600; fill: #1e293b; }
+      .ot { font-family: 'Segoe UI', sans-serif; font-size: 10px; font-weight: 800; fill: #6d28d9; text-transform: uppercase; }
+    </style>
+    <marker id="ar-seq" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#334155" /></marker>
+    <marker id="ar-seq-dash" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#64748b" /></marker>
+  </defs>
+  <rect width="1100" height="820" fill="#ffffff" />
+  <text x="550" y="38" class="t1">Figure 3.7 : Diagramme de Séquence — Pipeline d'Évaluation IA et RAG</text>
+  <text x="550" y="58" class="t2">Flux asynchrone orchestré entre Django, n8n, ChromaDB, Ollama et PostgreSQL</text>
+  <g transform="translate(100, 85)">
+    <rect x="-65" y="0" width="130" height="42" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6" />
+    <text x="0" y="18" class="lt" fill="#1d4ed8">Étudiant</text>
+    <text x="0" y="32" class="ls">(Navigateur)</text>
+    <line x1="0" y1="42" x2="0" y2="700" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4" />
+  </g>
+  <g transform="translate(280, 85)">
+    <rect x="-65" y="0" width="130" height="42" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6" />
+    <text x="0" y="18" class="lt" fill="#15803d">Django Backend</text>
+    <text x="0" y="32" class="ls">(:8000 MVT)</text>
+    <line x1="0" y1="42" x2="0" y2="700" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4" />
+  </g>
+  <g transform="translate(480, 85)">
+    <rect x="-65" y="0" width="130" height="42" rx="8" fill="#fdf4ff" stroke="#a855f7" stroke-width="1.6" />
+    <text x="0" y="18" class="lt" fill="#7e22ce">Orchestrateur</text>
+    <text x="0" y="32" class="ls">(n8n :5678)</text>
+    <line x1="0" y1="42" x2="0" y2="700" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4" />
+  </g>
+  <g transform="translate(680, 85)">
+    <rect x="-65" y="0" width="130" height="42" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6" />
+    <text x="0" y="18" class="lt" fill="#c2410c">ChromaDB</text>
+    <text x="0" y="32" class="ls">(Base Vectorielle)</text>
+    <line x1="0" y1="42" x2="0" y2="700" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4" />
+  </g>
+  <g transform="translate(860, 85)">
+    <rect x="-65" y="0" width="130" height="42" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+    <text x="0" y="18" class="lt" fill="#b45309">Ollama LLM</text>
+    <text x="0" y="32" class="ls">(Mistral 7B :11434)</text>
+    <line x1="0" y1="42" x2="0" y2="700" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4" />
+  </g>
+  <g transform="translate(1010, 85)">
+    <rect x="-55" y="0" width="110" height="42" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.6" />
+    <text x="0" y="18" class="lt" fill="#334155">PostgreSQL</text>
+    <text x="0" y="32" class="ls">(:5432 &amp; SHA-256)</text>
+    <line x1="0" y1="42" x2="0" y2="700" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4" />
+  </g>
+  <line x1="100" y1="160" x2="275" y2="160" stroke="#334155" stroke-width="1.5" marker-end="url(#ar-seq)" />
+  <text x="110" y="152" class="mt">1. POST /analysis/trigger/&lt;id&gt;/ (domaine)</text>
+  <line x1="280" y1="190" x2="475" y2="190" stroke="#334155" stroke-width="1.5" marker-end="url(#ar-seq)" />
+  <text x="290" y="182" class="mt">2. HTTP POST Webhook (report_text, domain, report_id)</text>
+  <line x1="280" y1="220" x2="105" y2="220" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ar-seq-dash)" />
+  <text x="115" y="213" class="mt" fill="#64748b">3. HTTP 200 {"status": "processing"} (Asynchrone non-bloquant)</text>
+  <rect x="50" y="240" width="280" height="90" rx="8" fill="#faf5ff" stroke="#c084fc" stroke-width="1.2" stroke-dasharray="4 3" />
+  <text x="60" y="256" class="ot">Boucle Polling AJAX (Toutes les 3s)</text>
+  <line x1="100" y1="280" x2="275" y2="280" stroke="#334155" stroke-width="1.3" marker-end="url(#ar-seq)" />
+  <text x="110" y="273" class="mt">GET /analysis/status/&lt;id&gt;/</text>
+  <line x1="280" y1="310" x2="105" y2="310" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar-seq-dash)" />
+  <text x="115" y="303" class="mt" fill="#64748b">{"status": "processing"}</text>
+  <line x1="480" y1="360" x2="675" y2="360" stroke="#ea580c" stroke-width="1.6" marker-end="url(#ar-seq)" />
+  <text x="490" y="352" class="mt" fill="#c2410c">4. Query vectorielle (all-MiniLM-L6-v2 embeddings)</text>
+  <line x1="680" y1="390" x2="485" y2="390" stroke="#ea580c" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ar-seq-dash)" />
+  <text x="495" y="383" class="mt" fill="#c2410c">5. Top-K règles académiques officielles retournées</text>
+  <line x1="480" y1="435" x2="855" y2="435" stroke="#d97706" stroke-width="1.8" marker-end="url(#ar-seq)" />
+  <text x="490" y="425" class="mt" fill="#b45309">6. POST /api/generate : Prompt augmenté RAG (5 tâches en séquence)</text>
+  <line x1="860" y1="475" x2="485" y2="475" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ar-seq-dash)" />
+  <text x="495" y="466" class="mt" fill="#b45309">7. Réponse JSON structurée (scores /20, fautes réelles, rec.)</text>
+  <line x1="480" y1="520" x2="285" y2="520" stroke="#7e22ce" stroke-width="1.6" marker-end="url(#ar-seq)" />
+  <text x="295" y="512" class="mt" fill="#7e22ce">8. POST /analysis/webhook/result/ (payload JSON consolidé)</text>
+  <line x1="280" y1="560" x2="1005" y2="560" stroke="#15803d" stroke-width="1.5" marker-end="url(#ar-seq)" />
+  <text x="350" y="552" class="mt" fill="#15803d">9. Save AIAnalysis + Calcul score_delta (+X points)</text>
+  <line x1="280" y1="600" x2="1005" y2="600" stroke="#0f172a" stroke-width="1.6" marker-end="url(#ar-seq)" />
+  <text x="350" y="592" class="mt">10. Création bloc AuditTrail (SHA-256 prev_hash + data_hash)</text>
+  <line x1="100" y1="640" x2="275" y2="640" stroke="#334155" stroke-width="1.3" marker-end="url(#ar-seq)" />
+  <text x="110" y="633" class="mt">11. GET /analysis/status/&lt;id&gt;/</text>
+  <line x1="280" y1="665" x2="105" y2="665" stroke="#15803d" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar-seq-dash)" />
+  <text x="115" y="658" class="mt" fill="#15803d">12. HTTP 200 {"status": "analyzed", "redirect": "/analysis/result/&lt;id&gt;/"}</text>
+  <line x1="100" y1="700" x2="275" y2="700" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ar-seq)" />
+  <text x="110" y="692" class="mt" font-weight="bold" fill="#1d4ed8">13. Affichage rapport finalisé (score global, badges, orthographe, conseils)</text>
+</svg>
+        </div>
+    </div>
+
+    <script>
+        function exportPNG(svgId, filename, width, height) {
+            return new Promise((resolve) => {
+                const svg = document.getElementById(svgId);
+                const serializer = new XMLSerializer();
+                let source = serializer.serializeToString(svg);
+
+                if(!source.match(/^<svg[^>]+xmlns="http\:\/\/www\.w3\.org\/2000\/svg"/)){
+                    source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+                }
+
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, width, height);
+
+                const img = new Image();
+                img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source);
+                
+                img.onload = function() {
+                    ctx.drawImage(img, 0, 0, width, height);
+                    const a = document.createElement('a');
+                    a.download = filename;
+                    a.href = canvas.toDataURL('image/png', 1.0);
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    resolve();
+                };
+            });
+        }
+
+        async function downloadAll() {
+            const list = [
+                { id: 'svg-uc1', file: 'usecasediagrammerag.png', w: 2200, h: 1600 },
+                { id: 'svg-uc2', file: 'usecasestudentreport.png', w: 2000, h: 1360 },
+                { id: 'svg-uc3', file: 'usecaseai.png', w: 2300, h: 1560 },
+                { id: 'svg-llm', file: 'llm_inference_local.png', w: 2100, h: 1100 },
+                { id: 'svg-rag', file: 'rag_mechanism_chromadb.png', w: 2200, h: 1240 },
+                { id: 'svg-seq', file: 'sequence_diagram_pipeline.png', w: 2200, h: 1640 }
+            ];
+
+            for (let item of list) {
+                await exportPNG(item.id, item.file, item.w, item.h);
+                await new Promise(r => setTimeout(r, 600)); // Smooth pause between downloads
+            }
+            alert('🎉 Les 6 images PNG Haute Définition ont été téléchargées dans votre dossier Téléchargements !');
+        }
+    </script>
+</body>
+</html>

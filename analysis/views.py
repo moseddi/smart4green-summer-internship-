@@ -49,15 +49,40 @@ def trigger_analysis(request, report_id):
     """
     report = get_object_or_404(PFEReport, id=report_id, student=request.user)
 
+    # If report was stuck in analyzing state, reset it to allow a fresh analysis run
     if report.status == 'analyzing':
-        return JsonResponse({'error': 'Analyse déjà en cours'}, status=400)
+        report.status = 'uploaded'
+        report.save()
 
     if not report.extracted_text:
         return JsonResponse({'error': 'Aucun texte extrait du rapport'}, status=400)
 
-    # Mark report as being analyzed
+    # Read domain from request body
+    try:
+        body = json.loads(request.body)
+        domain = body.get('domain', 'informatique')
+    except Exception:
+        domain = 'informatique'
+
+    # Save domain to the report
+    report.domain = domain
     report.status = 'analyzing'
     report.save()
+
+    # Fetch previous analysis history for this student IN THE SAME DOMAIN (for comparative analysis)
+    prev_analysis = AIAnalysis.objects.filter(
+        report__student=request.user,
+        report__domain=domain,
+        report__status='analyzed'
+    ).exclude(report=report).order_by('-analyzed_at').first()
+
+    prev_data = {}
+    if prev_analysis:
+        prev_data = {
+            'previous_global_score': prev_analysis.global_score,
+            'previous_missing_sections': prev_analysis.missing_sections,
+            'previous_recommendations': prev_analysis.recommendations,
+        }
 
     # Prepare smart representative sample of the full report
     sampled_text = prepare_report_sample(report.extracted_text)
@@ -68,6 +93,8 @@ def trigger_analysis(request, report_id):
             'report_id': report.id,
             'title': report.title,
             'text': sampled_text,
+            'field_of_study': domain,
+            'previous_analysis': prev_data,
             'callback_url': settings.DJANGO_CALLBACK_URL,
         }
         response = requests.post(
@@ -164,6 +191,16 @@ def webhook_result(request):
     # Calculate exact mathematical average for global_score
     g_score = round((s_score + c_score + u_score + w_score) / 4, 1)
 
+    # Compute score delta for comparative analysis if previous analysis exists IN THE SAME DOMAIN
+    prev_analysis = AIAnalysis.objects.filter(
+        report__student=report.student,
+        report__domain=report.domain,
+        report__status='analyzed'
+    ).exclude(report=report).order_by('-analyzed_at').first()
+
+    prev_score = prev_analysis.global_score if prev_analysis else None
+    score_delta = round(g_score - prev_score, 1) if prev_score is not None else None
+
     # Create or update the AIAnalysis record
     analysis, created = AIAnalysis.objects.update_or_create(
         report=report,
@@ -173,6 +210,8 @@ def webhook_result(request):
             'conception_score':   u_score,
             'writing_score':      w_score,
             'global_score':       g_score,
+            'previous_score':     prev_score,
+            'score_delta':        score_delta,
             'structure_feedback': data.get('structure_feedback', ''),
             'content_feedback':   data.get('content_feedback', ''),
             'conception_feedback':data.get('conception_feedback', ''),
@@ -181,6 +220,7 @@ def webhook_result(request):
             'detected_sections':  data.get('detected_sections', []),
             'auto_summary':       data.get('auto_summary', ''),
             'spelling_error_count': data.get('spelling_error_count', 0),
+            'spelling_details':   data.get('spelling_details', []),
             'recommendations':    data.get('recommendations', []),
             'raw_response':       data,
         }
@@ -190,6 +230,18 @@ def webhook_result(request):
     report.status = 'analyzed'
     report.analyzed_at = timezone.now()
     report.save()
+
+    # Log Cryptographic Audit Trail Event (SHA-256 Hash Chain)
+    try:
+        AuditTrail.log_event(
+            action='ANALYSIS_COMPLETED',
+            user=report.student,
+            target_model='PFEReport',
+            target_id=report.id,
+            data={'global_score': g_score, 'domain': report.domain}
+        )
+    except Exception:
+        pass
 
     return JsonResponse({'status': 'ok', 'analysis_id': analysis.id})
 
@@ -210,11 +262,17 @@ def check_status(request, report_id):
 def analysis_result(request, report_id):
     """
     Display the AIAnalysis results for a given report.
+    Allows professors, admins, or the owning student to view results.
     """
-    report = get_object_or_404(PFEReport, id=report_id, student=request.user)
+    if request.user.role in ['professor', 'admin']:
+        report = get_object_or_404(PFEReport, id=report_id)
+    else:
+        report = get_object_or_404(PFEReport, id=report_id, student=request.user)
+
     analysis = getattr(report, 'ai_analysis', None)
 
     return render(request, 'analysis/result.html', {
+        'user': request.user,
         'report': report,
         'analysis': analysis,
     })

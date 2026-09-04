@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exportateur Haute Résolution PNG — PFE Analyser</title>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #f8fafc; padding: 40px 20px; text-align: center; }
+        h1 { font-size: 26px; margin-bottom: 8px; color: #60a5fa; }
+        p { color: #94a3b8; font-size: 14px; margin-bottom: 30px; }
+        .card { background: #1e293b; border-radius: 16px; padding: 25px; margin: 0 auto 35px; max-width: 1000px; border: 1px solid #334155; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+        .card h2 { font-size: 18px; margin-bottom: 15px; color: #f1f5f9; }
+        .btn-download { background: linear-gradient(135deg, #2563eb, #3b82f6); color: white; border: none; padding: 12px 28px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+        .btn-download:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,99,235,0.4); }
+        .preview-box { background: white; border-radius: 10px; padding: 15px; overflow: hidden; }
+        img, svg { width: 100%; height: auto; display: block; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+    <h1>Exportateur PNG Haute Définition (300 DPI) pour Rapport LaTeX</h1>
+    <p>Cliquez sur les boutons ci-dessous pour télécharger instantanément chaque diagramme sous son vrai nom PNG net et lisible :</p>
+
+    <!-- Figure 2.1 -->
+    <div class="card">
+        <h2>Figure 2.1 : usecasediagrammerag.png (Diagramme des Cas d'Utilisation Global)</h2>
+        <button class="btn-download" onclick="downloadPNG('svg-global', 'usecasediagrammerag.png', 2200, 1600)">
+            📥 Télécharger usecasediagrammerag.png (Ultra Net)
+        </button>
+        <div class="preview-box">
+            <div id="svg-global-container"></div>
+        </div>
+    </div>
+
+    <!-- Figure 2.2 -->
+    <div class="card">
+        <h2>Figure 2.2 : usecasestudentreport.png (Gestion des Rapports)</h2>
+        <button class="btn-download" onclick="downloadPNG('svg-reports', 'usecasestudentreport.png', 2000, 1360)">
+            📥 Télécharger usecasestudentreport.png (Ultra Net)
+        </button>
+        <div class="preview-box">
+            <div id="svg-reports-container"></div>
+        </div>
+    </div>
+
+    <!-- Figure 2.3 -->
+    <div class="card">
+        <h2>Figure 2.3 : usecaseai.png (Analyse Intelligente et RAG)</h2>
+        <button class="btn-download" onclick="downloadPNG('svg-analysis', 'usecaseai.png', 2300, 1560)">
+            📥 Télécharger usecaseai.png (Ultra Net)
+        </button>
+        <div class="preview-box">
+            <div id="svg-analysis-container"></div>
+        </div>
+    </div>
+
+    <script>
+        // Load the SVGs dynamically
+        async function loadSVG(url, containerId, svgId) {
+            try {
+                const res = await fetch(url);
+                const text = await res.text();
+                const container = document.getElementById(containerId);
+                container.innerHTML = text;
+                const svg = container.querySelector('svg');
+                if (svg) svg.id = svgId;
+            } catch (e) {
+                console.error('Error loading SVG', e);
+            }
+        }
+
+        loadSVG('/static/use_case_global.svg', 'svg-global-container', 'svg-global');
+        loadSVG('/static/use_case_reports.svg', 'svg-reports-container', 'svg-reports');
+        loadSVG('/static/use_case_analysis.svg', 'svg-analysis-container', 'svg-analysis');
+
+        function downloadPNG(svgId, filename, width, height) {
+            const svg = document.getElementById(svgId);
+            if (!svg) { alert('SVG introuvable'); return; }
+
+            const svgData = new XMLSerializer().serializeToString(svg);
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            
+            // Fill background with pure white
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+
+            const img = new Image();
+            const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(svgBlob);
+
+            img.onload = function() {
+                ctx.drawImage(img, 0, 0, width, height);
+                URL.revokeObjectURL(url);
+                const pngUrl = canvas.toDataURL('image/png');
+                
+                const link = document.createElement('a');
+                link.download = filename;
+                link.href = pngUrl;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            };
+            img.src = url;
+        }
+    </script>
+</body>
+</html>

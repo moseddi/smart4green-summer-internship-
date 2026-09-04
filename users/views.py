@@ -18,6 +18,13 @@ ROLE_REDIRECT = {
 }
 
 
+def landing_page(request):
+    """Public landing page shown at /"""
+    if request.user.is_authenticated:
+        return redirect(ROLE_REDIRECT.get(request.user.role, '/users/dashboard/student/'))
+    return render(request, 'landing.html')
+
+
 def login_view(request):
     if request.method == 'POST':
         email = request.POST.get('email')
@@ -36,21 +43,23 @@ def register_view(request):
         email = request.POST.get('email')
         password = request.POST.get('password')
         password_confirm = request.POST.get('password_confirm')
-        
+        field_of_study = request.POST.get('field_of_study', 'informatique')
+
         if password != password_confirm:
             return render(request, 'register.html', {'error': 'Les mots de passe ne correspondent pas'})
-        
+
         if User.objects.filter(email=email).exists():
             return render(request, 'register.html', {'error': 'Cet email est déjà utilisé'})
-        
+
         User.objects.create_user(
             email=email,
             password=password,
             full_name=full_name,
-            role='student'
+            role='student',
+            field_of_study=field_of_study
         )
         return redirect('login')
-    
+
     return render(request, 'register.html')
 
 
@@ -73,7 +82,49 @@ def dashboard_student(request):
 
 @login_required
 def dashboard_professor(request):
-    return render(request, 'dashboards/professor.html', {'user': request.user})
+    if request.user.role not in ['professor', 'admin']:
+        return redirect('dashboard_student')
+
+    from reports.models import PFEReport
+    from analysis.models import AIAnalysis
+    from django.db.models import Avg
+
+    selected_domain = request.GET.get('domain', 'all')
+    selected_type = request.GET.get('type', 'pfe')
+    selected_scope = request.GET.get('scope', 'mine')
+
+    from django.db.models import Q
+
+    reports = PFEReport.objects.all()
+
+    # Scope filter: Show reports assigned to this professor or unassigned
+    if selected_scope == 'mine' and request.user.role == 'professor':
+        reports = reports.filter(Q(supervisor=request.user) | Q(supervisor__isnull=True))
+
+    if selected_type and selected_type != 'all':
+        reports = reports.filter(report_type=selected_type)
+
+    if selected_domain and selected_domain != 'all':
+        reports = reports.filter(domain=selected_domain)
+
+    reports = reports.order_by('-uploaded_at')
+
+    total_students = User.objects.filter(role='student').count()
+    my_students_count = PFEReport.objects.filter(supervisor=request.user).values('student').distinct().count()
+    total_analyzed = PFEReport.objects.filter(status='analyzed').count()
+    avg_score = AIAnalysis.objects.aggregate(Avg('global_score'))['global_score__avg']
+
+    return render(request, 'dashboards/professor.html', {
+        'user': request.user,
+        'reports': reports,
+        'selected_domain': selected_domain,
+        'selected_type': selected_type,
+        'selected_scope': selected_scope,
+        'total_students': total_students,
+        'my_students_count': my_students_count,
+        'total_analyzed': total_analyzed,
+        'avg_score': round(avg_score, 1) if avg_score else 0.0,
+    })
 
 
 @login_required
